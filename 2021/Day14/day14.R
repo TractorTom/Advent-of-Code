@@ -5,7 +5,6 @@
 ##  DAY 14  ##
 ##############
 
-
 ######IMPORT DATA######
 
 polymer <- readLines("./2021/Day14/polymer.txt")
@@ -14,7 +13,6 @@ polymer_example <- readLines("./2021/Day14/polymer_example.txt")
 ######TRAITEMENT dataPolymer######
 
 traitement <- function(dataPolymer) {
-
     rules <- data.frame(do.call(
         what = rbind,
         args = strsplit(dataPolymer[3:length(dataPolymer)], " -> ")
@@ -53,7 +51,6 @@ polymerize_thoughful <- function(translation, rules) {
     new_table <- translation
     new_table$count <- 0
     for (mot in translation$motif[translation$count != 0]) {
-
         p <- rules[rules[, 1] == mot, 2]
 
         new_mot <- paste0(substr(mot, 1, 1), p)
@@ -65,7 +62,6 @@ polymerize_thoughful <- function(translation, rules) {
         new_table[new_table$motif == new_mot, "count"] <-
             new_table[new_table$motif == new_mot, "count"] +
             translation[translation$motif == mot, "count"]
-
     }
 
     return(new_table)
@@ -103,7 +99,6 @@ solve_day14_part1 <- function(dataPolymer, nb_step = 10) {
 }
 
 solve_day14_part2 <- function(dataPolymer, nb_step = 40) {
-
     translation <- dataPolymer$translation
     for (step in 1:nb_step) {
         translation <- polymerize_thoughful(

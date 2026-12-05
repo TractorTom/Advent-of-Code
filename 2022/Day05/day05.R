@@ -5,7 +5,6 @@
 ##  DAY 05  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 cargo_crane_example <- readLines("./2022/Day05/cargo_crane_example.txt")
@@ -35,7 +34,9 @@ create_list_moves <- function(data_cargo_crane) {
         data_cargo_crane[seq(first_row, length(data_cargo_crane))] |>
             as.data.frame() |>
             tidyr::separate(
-                col = 1, sep = " ", convert = TRUE,
+                col = 1,
+                sep = " ",
+                convert = TRUE,
                 into = c("instruction", "nb", NA, "col1", NA, "col2")
             )
     )
@@ -83,11 +84,15 @@ solve_day05_part1 <- function(data_cargo_crane) {
             )
     }
 
-    return(vapply(
-        X = crane_stack,
-        FUN = base::`[[`, 1,
-        FUN.VALUE = character(1)
-    ) |> paste(collapse = ""))
+    return(
+        vapply(
+            X = crane_stack,
+            FUN = base::`[[`,
+            1,
+            FUN.VALUE = character(1)
+        ) |>
+            paste(collapse = "")
+    )
 }
 
 solve_day05_part2 <- function(data_cargo_crane) {
@@ -103,11 +108,15 @@ solve_day05_part2 <- function(data_cargo_crane) {
             )
     }
 
-    return(vapply(
-        X = crane_stack,
-        FUN = base::`[[`, 1,
-        FUN.VALUE = character(1)
-    ) |> paste(collapse = ""))
+    return(
+        vapply(
+            X = crane_stack,
+            FUN = base::`[[`,
+            1,
+            FUN.VALUE = character(1)
+        ) |>
+            paste(collapse = "")
+    )
 }
 
 

@@ -7,12 +7,19 @@
 ##  DAY 17  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 computer <- readLines(file.path("2024", "Day17", "computer.txt"))
-computer_example <- readLines(file.path("2024", "Day17", "computer_example.txt"))
-computer_example2 <- readLines(file.path("2024", "Day17", "computer_example2.txt"))
+computer_example <- readLines(file.path(
+    "2024",
+    "Day17",
+    "computer_example.txt"
+))
+computer_example2 <- readLines(file.path(
+    "2024",
+    "Day17",
+    "computer_example2.txt"
+))
 
 
 # Déclaration fonction ---------------------------------------------------------
@@ -31,17 +38,25 @@ read_computer_data <- function(input_computer) {
 }
 
 get_combo_value <- function(operand, registers) {
-    if (operand >= 0L && operand <= 3L) return(operand)
-    if (operand <= 6L) return(registers[[operand - 3L]])
+    if (operand >= 0L && operand <= 3L) {
+        return(operand)
+    }
+    if (operand <= 6L) {
+        return(registers[[operand - 3L]])
+    }
     stop("Wrong operand")
 }
 
 to_base2 <- function(n) {
-    if (n == 0L) return(0L)
-    if (n == 1L) return(1L)
+    if (n == 0L) {
+        return(0L)
+    }
+    if (n == 1L) {
+        return(1L)
+    }
     s <- NULL
     l <- floor(log(n) / log(2L)) + 1L
-    for (j in 2L ** (rev(seq_len(l) - 1L))) {
+    for (j in 2L**(rev(seq_len(l) - 1L))) {
         if (j <= n) {
             n <- n - j
             s <- c(s, 1L)
@@ -55,7 +70,7 @@ to_base2 <- function(n) {
 to_base10 <- function(s) {
     n <- 0L
     for (j in seq_along(s)) {
-        n <- n + s[j] * 2L ** (length(s) - j)
+        n <- n + s[j] * 2L**(length(s) - j)
     }
     return(n)
 }
@@ -64,14 +79,20 @@ xor_gate <- function(a, b) {
     s_a <- to_base2(a)
     s_b <- to_base2(b)
     delta_l <- length(s_a) - length(s_b)
-    if (delta_l > 0L) s_b <- c(rep(0L, delta_l), s_b)
-    if (delta_l < 0L) s_a <- c(rep(0L, -delta_l), s_a)
+    if (delta_l > 0L) {
+        s_b <- c(rep(0L, delta_l), s_b)
+    }
+    if (delta_l < 0L) {
+        s_a <- c(rep(0L, -delta_l), s_a)
+    }
 
     return(to_base10(xor(s_a, s_b)))
 }
 
 adv <- function(operand, registers) {
-    division <- floor(registers[["A"]] / 2L ** get_combo_value(operand, registers))
+    division <- floor(
+        registers[["A"]] / 2L**get_combo_value(operand, registers)
+    )
     registers[["A"]] <- division
     return(registers)
 }
@@ -107,13 +128,17 @@ out <- function(operand, registers) {
 }
 
 bdv <- function(operand, registers) {
-    division <- floor(registers[["A"]] / 2L ** get_combo_value(operand, registers))
+    division <- floor(
+        registers[["A"]] / 2L**get_combo_value(operand, registers)
+    )
     registers[["B"]] <- division
     return(registers)
 }
 
 cdv <- function(operand, registers) {
-    division <- floor(registers[["A"]] / 2L ** get_combo_value(operand, registers))
+    division <- floor(
+        registers[["A"]] / 2L**get_combo_value(operand, registers)
+    )
     registers[["C"]] <- division
     return(registers)
 }
@@ -146,13 +171,14 @@ apply_instructions <- function(instructions, registers) {
 
 solve_day17_part1 <- function(input_computer) {
     data_computer <- read_computer_data(input_computer)
-    output <- apply_instructions(instructions = data_computer[["instructions"]],
-                                 registers = data_computer[["registers"]])
+    output <- apply_instructions(
+        instructions = data_computer[["instructions"]],
+        registers = data_computer[["registers"]]
+    )
     return(paste(output, collapse = ","))
 }
 
 solve_day17_part2 <- function(input_computer) {
-
     data_computer <- read_computer_data(input_computer)
     instructions <- data_computer[["instructions"]]
     registers <- data_computer[["registers"]]
@@ -162,11 +188,19 @@ solve_day17_part2 <- function(input_computer) {
         new_registers_A <- NULL
         for (register_A in registers_A) {
             for (j in 0L:7L) {
-                registers[["A"]] <- register_A + j * 8L ** k
+                registers[["A"]] <- register_A + j * 8L**k
                 output <- apply_instructions(instructions, registers)
                 len <- length(instructions) - k
-                if (all(rev(output)[seq_len(len)] == rev(instructions)[seq_len(len)])) {
-                    new_registers_A <- c(new_registers_A, register_A + j * 8L ** k)
+                if (
+                    all(
+                        rev(output)[seq_len(len)] ==
+                            rev(instructions)[seq_len(len)]
+                    )
+                ) {
+                    new_registers_A <- c(
+                        new_registers_A,
+                        register_A + j * 8L**k
+                    )
                 }
             }
         }

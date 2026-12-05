@@ -7,14 +7,17 @@
 ##  DAY 05  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 ingredients_table <- readLines(file.path(
-    "2025", "Day05", "fresh_ingredients.txt"
+    "2025",
+    "Day05",
+    "fresh_ingredients.txt"
 ))
 ingredients_table_example <- readLines(file.path(
-    "2025", "Day05", "fresh_ingredients_example.txt"
+    "2025",
+    "Day05",
+    "fresh_ingredients_example.txt"
 ))
 
 
@@ -33,8 +36,7 @@ extract_ID <- function(raw_ID) {
 solve_day05_part11 <- function(raw_ID) {
     ID <- extract_ID(raw_ID)
 
-    expr <- paste("x >=", ID$ranges$V1,
-                  "& x <=", ID$ranges$V2) |>
+    expr <- paste("x >=", ID$ranges$V1, "& x <=", ID$ranges$V2) |>
         paste(collapse = ") | (") |>
         paste0("(", ... = _, ")")
     all_fresh <- eval(

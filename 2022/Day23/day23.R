@@ -5,7 +5,6 @@
 ##  DAY 23  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 grove <- readLines("./2022/Day23/grove.txt")
@@ -52,7 +51,8 @@ choose_propose <- function(id, tab, round) {
 }
 
 display_map <- function(map) {
-    mat <- matrix(".",
+    mat <- matrix(
+        ".",
         ncol = max(map$x) - min(map$x) + 1,
         nrow = max(map$y) - min(map$y) + 1
     )
@@ -69,9 +69,9 @@ display_map <- function(map) {
         }
     }
 
-    return(invisible(apply(X = mat,
-                           MARGIN = 1,
-                           FUN = \(x) print(paste0(x, collapse = "")))))
+    return(invisible(apply(X = mat, MARGIN = 1, FUN = \(x) {
+        print(paste0(x, collapse = ""))
+    })))
 }
 
 get_pos <- function(data_grove) {
@@ -112,18 +112,23 @@ search <- function(elves, limit) {
             x <- elves$propose_x[id]
             y <- elves$propose_y[id]
 
-            if (sum((elves$propose_x == x) & (elves$propose_y == y),
-                    na.rm = TRUE) == 1
-                && all(!is.na(c(x, y)))) {
-
+            if (
+                sum(
+                    (elves$propose_x == x) & (elves$propose_y == y),
+                    na.rm = TRUE
+                ) ==
+                    1 &&
+                    all(!is.na(c(x, y)))
+            ) {
                 elves[id, c("new_y", "new_x")] <-
                     elves[id, c("propose_y", "propose_x")]
             }
         }
 
-        if (all(elves$y - min(elves$y) == elves$new_y - min(elves$new_y))
-            && all(elves$x - min(elves$x) == elves$new_x - min(elves$new_x))) {
-
+        if (
+            all(elves$y - min(elves$y) == elves$new_y - min(elves$new_y)) &&
+                all(elves$x - min(elves$x) == elves$new_x - min(elves$new_x))
+        ) {
             square <- (max(elves$x) - min(elves$x) + 1) *
                 (max(elves$y) - min(elves$y) + 1)
 

@@ -5,7 +5,6 @@
 ##  DAY 15  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 lens_library <- readLines("./2023/Day15/lens_library.txt")
@@ -27,7 +26,6 @@ solve_day15_part1 <- function(data_lens) {
 }
 
 solve_day15_part2 <- function(data_lens) {
-
     data_lens <- strsplit(data_lens, ",") |> unlist()
     light_line <- lapply(1:256, \(x) NULL)
 
@@ -61,7 +59,8 @@ solve_day15_part2 <- function(data_lens) {
     focusing_power <- sapply(
         X = seq_along(light_line),
         FUN = \(i) sum(i * light_line[[i]] * seq_along(light_line[[i]]))
-    ) |> sum()
+    ) |>
+        sum()
 
     return(focusing_power)
 }

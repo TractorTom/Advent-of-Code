@@ -7,7 +7,6 @@
 ##  DAY 02  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 ID_ranges <- readLines(file.path("2025", "Day02", "ID.txt"))
@@ -28,8 +27,8 @@ read_ranges <- function(raw_ranges) {
         if (nchar(mini) + 1L == nchar(maxi)) {
             ranges <- rbind(
                 ranges,
-                c(mini, 10L ** nchar(mini) - 1L),
-                c(10L ** nchar(mini), maxi)
+                c(mini, 10L**nchar(mini) - 1L),
+                c(10L**nchar(mini), maxi)
             )
         } else if (nchar(mini) == nchar(maxi)) {
             ranges <- rbind(ranges, c(mini, maxi))
@@ -41,20 +40,35 @@ read_ranges <- function(raw_ranges) {
 }
 
 get_div <- function(digits) {
-    if (digits %in% c(2L, 3L, 5L, 7L)) return(digits)
-    if (digits == 1L) return(NULL)
-    if (digits == 4L) return(2L)
-    if (digits == 6L) return(c(2L, 3L))
-    if (digits == 8L) return(2L)
-    if (digits == 9L) return(3L)
-    if (digits == 10L) return(c(2L, 5L))
+    if (digits %in% c(2L, 3L, 5L, 7L)) {
+        return(digits)
+    }
+    if (digits == 1L) {
+        return(NULL)
+    }
+    if (digits == 4L) {
+        return(2L)
+    }
+    if (digits == 6L) {
+        return(c(2L, 3L))
+    }
+    if (digits == 8L) {
+        return(2L)
+    }
+    if (digits == 9L) {
+        return(3L)
+    }
+    if (digits == 10L) {
+        return(c(2L, 5L))
+    }
     stop("digits not taken into account.", call. = FALSE)
 }
 
 repeat_number <- function(pattern, divisor) {
     len_pattern <- floor(log10(pattern)) + 1L
-    number <- pattern * (1L - 10L ** (len_pattern * divisor)) /
-        (1L - 10L ** (len_pattern))
+    number <- pattern *
+        (1L - 10L**(len_pattern * divisor)) /
+        (1L - 10L**(len_pattern))
     return(number)
 }
 
@@ -68,10 +82,14 @@ compute_repeating_number <- function(mini, maxi, part1 = TRUE) {
     repeating_numbers <- NULL
     for (divisor in divisors) {
         len_pattern <- digits %/% divisor
-        all_pattern <- seq(mini %/% 10L ** (digits - len_pattern),
-                           maxi %/% 10L ** (digits - len_pattern))
-        repeating_numbers <- c(repeating_numbers,
-                               repeat_number(all_pattern, divisor))
+        all_pattern <- seq(
+            mini %/% 10L**(digits - len_pattern),
+            maxi %/% 10L**(digits - len_pattern)
+        )
+        repeating_numbers <- c(
+            repeating_numbers,
+            repeat_number(all_pattern, divisor)
+        )
     }
     cond <- repeating_numbers >= mini & repeating_numbers <= maxi
     output <- repeating_numbers[cond]

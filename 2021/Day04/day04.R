@@ -11,7 +11,11 @@ library("magrittr")
 
 ###### IMPORT DATA ######
 
-set_of_board_example <- readLines(file.path("2021", "Day04", "board_example.txt"))
+set_of_board_example <- readLines(file.path(
+    "2021",
+    "Day04",
+    "board_example.txt"
+))
 set_of_board <- readLines(file.path("2021", "Day04", "board.txt"))
 
 ###### TRAITEMENT DATA ######
@@ -94,18 +98,20 @@ solve_day04_part2 <- function(list_board) {
     }
 
     last_board <- completed_board[[index]]
-    test_aligne <- 0 %in% c(
-        colSums(last_board, na.rm = TRUE),
-        rowSums(last_board, na.rm = TRUE)
-    )
+    test_aligne <- 0 %in%
+        c(
+            colSums(last_board, na.rm = TRUE),
+            rowSums(last_board, na.rm = TRUE)
+        )
 
     while (!test_aligne && k <= length(list_board$num)) {
         num <- list_board$num[k]
         last_board[last_board == num] <- NA
-        test_aligne <- 0 %in% c(
-            colSums(last_board, na.rm = TRUE),
-            rowSums(last_board, na.rm = TRUE)
-        )
+        test_aligne <- 0 %in%
+            c(
+                colSums(last_board, na.rm = TRUE),
+                rowSums(last_board, na.rm = TRUE)
+            )
         k <- k + 1
     }
 
@@ -124,7 +130,6 @@ solve_day04_part2(list_board = set_of_board_example)
 solve_day04_part2(list_board = set_of_board)
 
 microbenchmark::microbenchmark(
-    v1 =
-        solve_day04_part1(list_board = set_of_board),
+    v1 = solve_day04_part1(list_board = set_of_board),
     v2 = solve_day04_part1_bis(list_board = set_of_board)
 )

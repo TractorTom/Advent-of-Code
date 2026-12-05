@@ -5,7 +5,6 @@
 ##  DAY 14  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 platform <- readLines("./2023/Day14/platform.txt")
@@ -48,20 +47,25 @@ move_east <- function(data_platform) {
 }
 
 move_cycle <- function(data_platform) {
-    return(data_platform |>
-               move_north() |>
-               move_west() |>
-               move_south() |>
-               move_east())
+    return(
+        data_platform |>
+            move_north() |>
+            move_west() |>
+            move_south() |>
+            move_east()
+    )
 }
 
 count_load <- function(data_platform) {
     return(
-        sum(rev(seq_len(nrow(data_platform))) * apply(
-            X = data_platform,
-            MARGIN = 1,
-            FUN = \(x) sum(x == "O")
-        ))
+        sum(
+            rev(seq_len(nrow(data_platform))) *
+                apply(
+                    X = data_platform,
+                    MARGIN = 1,
+                    FUN = \(x) sum(x == "O")
+                )
+        )
     )
 }
 
@@ -70,7 +74,6 @@ rpz <- function(data_platform) {
 }
 
 compute_periodicity <- function(data_platform, nb_cycle) {
-
     load_memory <- NULL
     load_memory[rpz(data_platform)] <- count_load(data_platform)
     actual_cycle <- 0

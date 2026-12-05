@@ -5,7 +5,6 @@
 ##  DAY 03  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 memory <- readLines(file.path("2024", "Day03", "memory.txt"))
@@ -32,19 +31,22 @@ solve_day03_part1 <- function(data_memory) {
         extract_regex(pattern = "mul\\([0-9]{1,3},[0-9]{1,3}\\)") |>
         unlist() |>
         extract_regex(pattern = "\\d+")
-    corrupted_memory <- vapply(X = mul,
-                               FUN = \(x) prod(as.integer(x)),
-                               FUN.VALUE = numeric(1L)) |>
+    corrupted_memory <- vapply(
+        X = mul,
+        FUN = \(x) prod(as.integer(x)),
+        FUN.VALUE = numeric(1L)
+    ) |>
         sum()
     return(corrupted_memory)
 }
 
 extract_enabled <- function(x) {
-
     do <- get_do(x)
     don <- get_dont(x)
 
-    if (-1L %in% don) return(x)
+    if (-1L %in% don) {
+        return(x)
+    }
 
     b1 <- 1L
     b2 <- don[[1L]] - 1L

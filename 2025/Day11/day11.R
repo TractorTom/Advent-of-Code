@@ -7,13 +7,15 @@
 ##  DAY 11  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 rack <- readLines(file.path("2025", "Day11", "server_rack.txt"))
 rack_example <- readLines(file.path("2025", "Day11", "server_rack_example.txt"))
-rack_example2 <- readLines(file.path("2025", "Day11",
-                                     "server_rack_example2.txt"))
+rack_example2 <- readLines(file.path(
+    "2025",
+    "Day11",
+    "server_rack_example2.txt"
+))
 
 
 # Déclaration fonction ---------------------------------------------------------

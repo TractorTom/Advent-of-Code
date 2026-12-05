@@ -18,20 +18,26 @@ without <- function(x, wo) {
     return(x_str[!x_str %in% wo_str])
 }
 
-index_contained <- function(liste_chaine,
-                            pattern,
-                            is_deco = FALSE,
-                            same = FALSE) {
-    if (!is_deco) pattern <- strsplit(pattern, "")[[1]]
+index_contained <- function(
+    liste_chaine,
+    pattern,
+    is_deco = FALSE,
+    same = FALSE
+) {
+    if (!is_deco) {
+        pattern <- strsplit(pattern, "")[[1]]
+    }
     return(vapply(
-        X = liste_chaine, 
+        X = liste_chaine,
         FUN = function(code) {
             if (same) {
-                return(all(pattern %in% strsplit(code, "")[[1]]) &&
-                           length(pattern) == nchar(code))
+                return(
+                    all(pattern %in% strsplit(code, "")[[1]]) &&
+                        length(pattern) == nchar(code)
+                )
             }
             return(all(pattern %in% strsplit(code, "")[[1]]))
-        }, 
+        },
         FUN.VALUE = logical(1)
     ))
 }
@@ -44,32 +50,55 @@ compute_motif <- function(signal) {
     motif[nchar(motif$a) == 4, "b"] <- 4
     motif[nchar(motif$a) == 7, "b"] <- 8
 
-    motif[index_contained(liste_chaine = motif$a,
-                          pattern = motif[motif$b == 4, "a"]) &
-              motif$b == 0, "b"] <- 9
-    motif[index_contained(liste_chaine = motif$a,
-                          pattern = motif[motif$b == 1, "a"]) &
-              motif$b == 0 &
-              nchar(motif$a) == 5, "b"] <- 3
+    motif[
+        index_contained(
+            liste_chaine = motif$a,
+            pattern = motif[motif$b == 4, "a"]
+        ) &
+            motif$b == 0,
+        "b"
+    ] <- 9
+    motif[
+        index_contained(
+            liste_chaine = motif$a,
+            pattern = motif[motif$b == 1, "a"]
+        ) &
+            motif$b == 0 &
+            nchar(motif$a) == 5,
+        "b"
+    ] <- 3
 
     trois_sans_un <- without(
         x = motif[motif$b == 3, "a"],
         wo = motif[motif$b == 1, "a"]
     )
 
-    motif[index_contained(
-        liste_chaine = motif$a,
-        pattern = trois_sans_un, is_deco = TRUE
-    ) & motif$b == 0 & nchar(motif$a) == 6, "b"] <- 6
+    motif[
+        index_contained(
+            liste_chaine = motif$a,
+            pattern = trois_sans_un,
+            is_deco = TRUE
+        ) &
+            motif$b == 0 &
+            nchar(motif$a) == 6,
+        "b"
+    ] <- 6
 
     huit_sans_six <- without(
         x = motif[motif$b == 8, "a"],
         wo = motif[motif$b == 6, "a"]
     )
 
-    motif[index_contained(liste_chaine = motif$a,
-                          pattern = huit_sans_six, is_deco = TRUE) &
-              motif$b == 0 & nchar(motif$a) == 5, "b"] <- 2
+    motif[
+        index_contained(
+            liste_chaine = motif$a,
+            pattern = huit_sans_six,
+            is_deco = TRUE
+        ) &
+            motif$b == 0 &
+            nchar(motif$a) == 5,
+        "b"
+    ] <- 2
 
     motif[nchar(motif$a) == 5 & motif$b == 0, "b"] <- 5
 
@@ -77,10 +106,18 @@ compute_motif <- function(signal) {
 }
 
 dispatch <- function(k) {
-    if (k == 2)  return(1)
-    if (k == 3)  return(3)
-    if (k == 4)  return(2)
-    if (k == 7)  return(4)
+    if (k == 2) {
+        return(1)
+    }
+    if (k == 3) {
+        return(3)
+    }
+    if (k == 4) {
+        return(2)
+    }
+    if (k == 7) {
+        return(4)
+    }
     stop("Error: wrong k")
 }
 
@@ -104,11 +141,14 @@ solve_day08_part2 <- function(data_segment) {
         motif <- compute_motif(data_segment[line, 1:10])
         number <- 0
         for (col in 12:15) {
-            chiffre <- motif[index_contained(
-                liste_chaine = motif$a,
-                pattern = data_segment[line, col],
-                same = TRUE
-            ), "b"]
+            chiffre <- motif[
+                index_contained(
+                    liste_chaine = motif$a,
+                    pattern = data_segment[line, col],
+                    same = TRUE
+                ),
+                "b"
+            ]
             number <- 10 * number + chiffre
         }
         somme <- somme + number

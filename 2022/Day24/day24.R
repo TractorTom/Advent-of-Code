@@ -85,24 +85,32 @@ get_blizzard_map <- function(data_valley) {
 
         if (direction == "up") {
             map[, x, ] <- map[, x, ] |
-                modulo_vectorise(seq_len(dim_y),
-                                 pos = y,
-                                 all_step = -(seq_len(max_step)))
+                modulo_vectorise(
+                    seq_len(dim_y),
+                    pos = y,
+                    all_step = -(seq_len(max_step))
+                )
         } else if (direction == "down") {
             map[, x, ] <- map[, x, ] |
-                modulo_vectorise(seq_len(dim_y),
-                                 pos = y,
-                                 all_step = seq_len(max_step))
+                modulo_vectorise(
+                    seq_len(dim_y),
+                    pos = y,
+                    all_step = seq_len(max_step)
+                )
         } else if (direction == "left") {
             map[y, , ] <- map[y, , ] |
-                modulo_vectorise(seq_len(dim_x),
-                                 pos = x,
-                                 all_step = -(seq_len(max_step)))
+                modulo_vectorise(
+                    seq_len(dim_x),
+                    pos = x,
+                    all_step = -(seq_len(max_step))
+                )
         } else if (direction == "right") {
             map[y, , ] <- map[y, , ] |
-                modulo_vectorise(seq_len(dim_x),
-                                 pos = x,
-                                 all_step = seq_len(max_step))
+                modulo_vectorise(
+                    seq_len(dim_x),
+                    pos = x,
+                    all_step = seq_len(max_step)
+                )
         }
     }
 
@@ -136,7 +144,8 @@ search_path <- function(blizzard_map, start, end, step) {
             x = start[2],
             step = step,
             dist = abs(1 - end[2]) + abs(1 - end[1])
-        )), list()
+        )),
+        list()
     )
 
     while (length(list_etat[[1]]) + length(list_etat[[2]]) > 0) {
@@ -161,7 +170,9 @@ search_path <- function(blizzard_map, start, end, step) {
                 list_etat[[2]] <- insert(
                     listo = list_etat[[2]],
                     elt = c(
-                        y + 1, x, step + 1,
+                        y + 1,
+                        x,
+                        step + 1,
                         abs(x - end[2]) + abs(y + 1 - end[1])
                     )
                 )
@@ -171,7 +182,9 @@ search_path <- function(blizzard_map, start, end, step) {
             list_etat[[2]] <- insert(
                 listo = list_etat[[2]],
                 elt = c(
-                    y, x, step + 1,
+                    y,
+                    x,
+                    step + 1,
                     abs(x - end[2]) + abs(y - end[1])
                 )
             )
@@ -180,7 +193,9 @@ search_path <- function(blizzard_map, start, end, step) {
                 list_etat[[2]] <- insert(
                     listo = list_etat[[2]],
                     elt = c(
-                        y - 1, x, step + 1,
+                        y - 1,
+                        x,
+                        step + 1,
                         abs(x - end[2]) + abs(y - 1 - end[1])
                     )
                 )
@@ -190,7 +205,9 @@ search_path <- function(blizzard_map, start, end, step) {
             list_etat[[2]] <- insert(
                 listo = list_etat[[2]],
                 elt = c(
-                    y, x, step + 1,
+                    y,
+                    x,
+                    step + 1,
                     abs(x - end[2]) + abs(y - end[1])
                 )
             )
@@ -199,7 +216,9 @@ search_path <- function(blizzard_map, start, end, step) {
                 list_etat[[2]] <- insert(
                     listo = list_etat[[2]],
                     elt = c(
-                        y - 1, x, step + 1,
+                        y - 1,
+                        x,
+                        step + 1,
                         abs(x - end[2]) + abs(y - 1 - end[1])
                     )
                 )
@@ -211,7 +230,9 @@ search_path <- function(blizzard_map, start, end, step) {
                 list_etat[[2]] <- insert(
                     listo = list_etat[[2]],
                     elt = c(
-                        y, x - 1, step + 1,
+                        y,
+                        x - 1,
+                        step + 1,
                         abs(x - 1 - end[2]) + abs(y - end[1])
                     )
                 )
@@ -223,7 +244,9 @@ search_path <- function(blizzard_map, start, end, step) {
                 list_etat[[2]] <- insert(
                     listo = list_etat[[2]],
                     elt = c(
-                        y + 1, x, step + 1,
+                        y + 1,
+                        x,
+                        step + 1,
                         abs(x - end[2]) + abs(y + 1 - end[1])
                     )
                 )
@@ -235,7 +258,9 @@ search_path <- function(blizzard_map, start, end, step) {
                 list_etat[[2]] <- insert(
                     listo = list_etat[[2]],
                     elt = c(
-                        y, x + 1, step + 1,
+                        y,
+                        x + 1,
+                        step + 1,
                         abs(x + 1 - end[2]) + abs(y - end[1])
                     )
                 )
@@ -247,7 +272,9 @@ search_path <- function(blizzard_map, start, end, step) {
                 list_etat[[2]] <- insert(
                     listo = list_etat[[2]],
                     elt = c(
-                        y, x, step + 1,
+                        y,
+                        x,
+                        step + 1,
                         abs(x - end[2]) + abs(y - end[1])
                     )
                 )
@@ -268,7 +295,9 @@ solve_day24_part1 <- function(data_valley) {
 
     return(search_path(
         blizzard_map = blizzard_map,
-        start = c(0, 1), end = c(dim_y, dim_x), step = 0
+        start = c(0, 1),
+        end = c(dim_y, dim_x),
+        step = 0
     ))
 }
 
@@ -280,15 +309,21 @@ solve_day24_part2 <- function(data_valley) {
 
     step <- search_path(
         blizzard_map = blizzard_map,
-        start = c(0, 1), end = c(dim_y, dim_x), step = 0
+        start = c(0, 1),
+        end = c(dim_y, dim_x),
+        step = 0
     )
     step <- search_path(
         blizzard_map = blizzard_map,
-        start = c(dim_y + 1, dim_x), end = c(1, 1), step = step
+        start = c(dim_y + 1, dim_x),
+        end = c(1, 1),
+        step = step
     )
     return(search_path(
         blizzard_map = blizzard_map,
-        start = c(0, 1), end = c(dim_y, dim_x), step = step
+        start = c(0, 1),
+        end = c(dim_y, dim_x),
+        step = step
     ))
 }
 

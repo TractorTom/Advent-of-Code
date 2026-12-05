@@ -7,12 +7,14 @@
 ##  DAY 04  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 rolls_map <- readLines(file.path("2025", "Day04", "rolls_map.txt"))
-rolls_map_example <- readLines(file.path("2025", "Day04",
-                                         "rolls_map_example.txt"))
+rolls_map_example <- readLines(file.path(
+    "2025",
+    "Day04",
+    "rolls_map_example.txt"
+))
 
 
 # Déclaration fonction ---------------------------------------------------------
@@ -28,9 +30,14 @@ read_rolls_map <- function(raw_map) {
 
 get_neighboors_indexex <- function(id, n_row) {
     indexes <- c(
-        id - n_row - 1L, id - 1L, id + n_row - 1L,
-        id - n_row, id + n_row,
-        id - n_row + 1L, id + 1L, id + n_row + 1L
+        id - n_row - 1L,
+        id - 1L,
+        id + n_row - 1L,
+        id - n_row,
+        id + n_row,
+        id - n_row + 1L,
+        id + 1L,
+        id + n_row + 1L
     )
     return(indexes)
 }

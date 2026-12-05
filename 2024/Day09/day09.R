@@ -7,7 +7,6 @@
 ##  DAY 09  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 disk <- readLines(file.path("2024", "Day09", "disk.txt"))
@@ -61,7 +60,6 @@ solve_day09_part1 <- function(data_disk) {
 }
 
 solve_day09_part2 <- function(data_disk) {
-
     space_disk <- get_space_disk(data_disk)
     id_number <- get_initial_id_number(space_disk)
 
@@ -75,12 +73,18 @@ solve_day09_part2 <- function(data_disk) {
             solution <- min(solutions)
             diff <- space_disk[solution] - nb_rep
             id_number[pos_id_value] <- -1L
-            space_disk <- c(space_disk[seq_len(solution - 1L)],
-                            nb_rep, if (diff > 0L) diff,
-                            space_disk[(solution + 1L):length(space_disk)])
-            id_number <- c(id_number[seq_len(solution - 1L)],
-                           id_value, if (diff > 0L) -1L,
-                           id_number[(solution + 1L):length(id_number)])
+            space_disk <- c(
+                space_disk[seq_len(solution - 1L)],
+                nb_rep,
+                if (diff > 0L) diff,
+                space_disk[(solution + 1L):length(space_disk)]
+            )
+            id_number <- c(
+                id_number[seq_len(solution - 1L)],
+                id_value,
+                if (diff > 0L) -1L,
+                id_number[(solution + 1L):length(id_number)]
+            )
         }
         id_value <- id_value - 1L
     }
@@ -94,12 +98,10 @@ solve_day09_part2 <- function(data_disk) {
 # Execution --------------------------------------------------------------------
 
 withr::with_options(new = list(digits = 22L), code = {
-
     ## Part 1 ------------------------------------------------------------------
 
     solve_day09_part1(disk_example) |> print()
     solve_day09_part1(disk) |> print()
-
 
     ## Part 2 ------------------------------------------------------------------
 

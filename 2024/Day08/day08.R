@@ -7,7 +7,6 @@
 ##  DAY 08  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 antenna <- readLines(file.path("2024", "Day08", "antenna.txt"))
@@ -29,7 +28,6 @@ get_list_antenna <- function(data_antenna) {
 }
 
 create_map_of_antinodes <- function(data_antenna, part) {
-
     matrix_antenna <- apply_data_care(data_antenna)
     all_antennas <- get_list_antenna(matrix_antenna)
     d <- dim(matrix_antenna)[[1L]]
@@ -37,8 +35,10 @@ create_map_of_antinodes <- function(data_antenna, part) {
 
     for (a in all_antennas) {
         positions <- which(matrix_antenna == a)
-        positions <- cbind(1L + ((positions - 1L) %% d),
-                           1L + ((positions - 1L) %/% d))
+        positions <- cbind(
+            1L + ((positions - 1L) %% d),
+            1L + ((positions - 1L) %/% d)
+        )
         for (id_A in 2L:nrow(positions)) {
             A <- positions[id_A, ]
             for (id_B in seq_len(id_A - 1L)) {

@@ -5,7 +5,6 @@
 ##  DAY 05  ##
 ##############
 
-
 # Import data -------------------------------------------------------------
 
 maps <- readLines("./2023/Day05/maps.txt")
@@ -15,16 +14,17 @@ maps_example <- readLines("./2023/Day05/maps_example.txt")
 # Déclaration fonction ----------------------------------------------------
 
 init <- function(data_maps) {
-    out <- list(seeds = maps[2] |>
-                    read.delim(text = _, sep = " ", header = FALSE) |>
-                    as.numeric())
+    out <- list(
+        seeds = maps[2] |>
+            read.delim(text = _, sep = " ", header = FALSE) |>
+            as.numeric()
+    )
     k <- 4
     index_start <- 4
 
     while (k <= length(data_maps)) {
         val <- data_maps[k]
         if (val == "") {
-
             name <- data_maps[index_start] |>
                 strsplit(split = " map:") |>
                 unlist()
@@ -48,8 +48,10 @@ init <- function(data_maps) {
 
 next_category <- function(val, convert_table) {
     for (h in seq_len(nrow(convert_table))) {
-        if ((val >= convert_table[h, 2])
-            && (val <= convert_table[h, 2] + convert_table[h, 3])) {
+        if (
+            (val >= convert_table[h, 2]) &&
+                (val <= convert_table[h, 2] + convert_table[h, 3])
+        ) {
             incr <- val - convert_table[h, 2]
             return(convert_table[h, 1] + incr)
         }
@@ -58,7 +60,6 @@ next_category <- function(val, convert_table) {
 }
 
 solve_day05_part1 <- function(data_maps) {
-
     res <- init(data_maps)
     v_loc <- NULL
 
@@ -104,9 +105,10 @@ next_category_intervals <- function(list_intervals, convert_table) {
     out <- list()
     remaining <- list_intervals
     for (h in seq_len(nrow(convert_table))) {
-
-        interval_dom <- c(convert_table[h, 2],
-                          convert_table[h, 2] + convert_table[h, 3] - 1)
+        interval_dom <- c(
+            convert_table[h, 2],
+            convert_table[h, 2] + convert_table[h, 3] - 1
+        )
         translation <- convert_table[h, 1] - convert_table[h, 2]
 
         new_remaining <- NULL
@@ -127,13 +129,14 @@ next_category_intervals <- function(list_intervals, convert_table) {
 }
 
 solve_day05_part2 <- function(data_maps) {
-
     res <- init(data_maps)
 
     seeds_list <- list()
     for (k in 1:(length(res$seeds) / 2)) {
-        val <- c(res$seeds[2 * k - 1],
-                 res$seeds[2 * k - 1] + res$seeds[2 * k] - 1)
+        val <- c(
+            res$seeds[2 * k - 1],
+            res$seeds[2 * k - 1] + res$seeds[2 * k] - 1
+        )
         seeds_list <- c(seeds_list, list(val))
     }
 

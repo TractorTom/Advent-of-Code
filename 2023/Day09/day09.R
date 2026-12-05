@@ -5,7 +5,6 @@
 ##  DAY 09  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 history <- readLines("./2023/Day09/OASIS_history.txt")
@@ -20,7 +19,6 @@ init <- function(data_history) {
 }
 
 predict_next_val <- function(one_history) {
-
     values_diff <- one_history
     index_diff <- 0
 
@@ -29,25 +27,37 @@ predict_next_val <- function(one_history) {
         index_diff <- index_diff + 1
     }
 
-    out <- diffinv(x = c(values_diff, values_diff[1]),
-                   differences = index_diff,
-                   xi = one_history[seq_len(index_diff)])
+    out <- diffinv(
+        x = c(values_diff, values_diff[1]),
+        differences = index_diff,
+        xi = one_history[seq_len(index_diff)]
+    )
 
     return(out[length(out)])
 }
 
 solve_day09_part1 <- function(data_history) {
     data_history <- init(data_history)
-    return(vapply(X = data_history,
-                  FUN = predict_next_val,
-                  FUN.VALUE = numeric(1)) |> sum())
+    return(
+        vapply(
+            X = data_history,
+            FUN = predict_next_val,
+            FUN.VALUE = numeric(1)
+        ) |>
+            sum()
+    )
 }
 
 solve_day09_part2 <- function(data_history) {
     data_history <- init(data_history) |> lapply(FUN = rev)
-    return(vapply(X = data_history,
-                  FUN = predict_next_val,
-                  FUN.VALUE = numeric(1)) |> sum())
+    return(
+        vapply(
+            X = data_history,
+            FUN = predict_next_val,
+            FUN.VALUE = numeric(1)
+        ) |>
+            sum()
+    )
 }
 
 

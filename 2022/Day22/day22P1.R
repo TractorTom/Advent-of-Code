@@ -5,7 +5,6 @@
 ##  DAY 22  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 notes <- readLines("./2022/Day22/monkey_notes.txt")
@@ -189,7 +188,13 @@ move_p2 <- function(all_cubes, position, shift) {
             # On sort du cube
             if (position[[2]] == 50) {
                 new_position <- change_cube(position, 50)
-                if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+                if (
+                    all_cubes[[new_position[[3]]]][
+                        new_position[[1]],
+                        new_position[[2]]
+                    ] ==
+                        "#"
+                ) {
                     return(position)
                 } else {
                     return(move_p2(all_cubes, new_position, shift - k - 1))
@@ -199,7 +204,13 @@ move_p2 <- function(all_cubes, position, shift) {
                 new_position[[2]] <- new_position[[2]] + 1
             }
 
-            if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+            if (
+                all_cubes[[new_position[[3]]]][
+                    new_position[[1]],
+                    new_position[[2]]
+                ] ==
+                    "#"
+            ) {
                 return(position)
             }
             position <- new_position
@@ -210,7 +221,13 @@ move_p2 <- function(all_cubes, position, shift) {
             # On sort du cube
             if (position[[2]] == 1) {
                 new_position <- change_cube(position, 50)
-                if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+                if (
+                    all_cubes[[new_position[[3]]]][
+                        new_position[[1]],
+                        new_position[[2]]
+                    ] ==
+                        "#"
+                ) {
                     return(position)
                 } else {
                     return(move_p2(all_cubes, new_position, shift - k - 1))
@@ -220,7 +237,13 @@ move_p2 <- function(all_cubes, position, shift) {
                 new_position[[2]] <- new_position[[2]] - 1
             }
 
-            if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+            if (
+                all_cubes[[new_position[[3]]]][
+                    new_position[[1]],
+                    new_position[[2]]
+                ] ==
+                    "#"
+            ) {
                 return(position)
             }
             position <- new_position
@@ -231,7 +254,13 @@ move_p2 <- function(all_cubes, position, shift) {
             # On sort du cube
             if (position[[1]] == 50) {
                 new_position <- change_cube(position, 50)
-                if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+                if (
+                    all_cubes[[new_position[[3]]]][
+                        new_position[[1]],
+                        new_position[[2]]
+                    ] ==
+                        "#"
+                ) {
                     return(position)
                 } else {
                     return(move_p2(all_cubes, new_position, shift - k - 1))
@@ -241,7 +270,13 @@ move_p2 <- function(all_cubes, position, shift) {
                 new_position[[1]] <- new_position[[1]] + 1
             }
 
-            if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+            if (
+                all_cubes[[new_position[[3]]]][
+                    new_position[[1]],
+                    new_position[[2]]
+                ] ==
+                    "#"
+            ) {
                 return(position)
             }
             position <- new_position
@@ -252,7 +287,13 @@ move_p2 <- function(all_cubes, position, shift) {
             # On sort du cube
             if (position[[1]] == 1) {
                 new_position <- change_cube(position, 50)
-                if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+                if (
+                    all_cubes[[new_position[[3]]]][
+                        new_position[[1]],
+                        new_position[[2]]
+                    ] ==
+                        "#"
+                ) {
                     return(position)
                 } else {
                     return(move_p2(all_cubes, new_position, shift - k - 1))
@@ -262,7 +303,13 @@ move_p2 <- function(all_cubes, position, shift) {
                 new_position[[1]] <- new_position[[1]] - 1
             }
 
-            if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+            if (
+                all_cubes[[new_position[[3]]]][
+                    new_position[[1]],
+                    new_position[[2]]
+                ] ==
+                    "#"
+            ) {
                 return(position)
             }
             position <- new_position
@@ -286,7 +333,10 @@ get_list_instr <- function(all_instr) {
             dire <- substr(all_instr, index, index)
             index2 <- index + 1
         }
-        while (index2 < nchar(all_instr) && substr(all_instr, index2, index2) %in% 0:9) {
+        while (
+            index2 < nchar(all_instr) &&
+                substr(all_instr, index2, index2) %in% 0:9
+        ) {
             index2 <- index2 + 1
         }
         if (index2 == nchar(all_instr)) {
@@ -328,11 +378,19 @@ solve_day22_part1 <- function(data_notes) {
         # print(k)
         if (k > 1) {
             # cat("Actual direction : ", dire, " instruction : ", list_instr$V1[k], "\n")
-            dire <- new_direction(direction = dire, instruction = list_instr$V1[k])
+            dire <- new_direction(
+                direction = dire,
+                instruction = list_instr$V1[k]
+            )
             # cat("New direction : ", dire, "\n")
         }
         # cat("Actual position : ", pos, "Déplacement : ", list_instr$V2[k], "\n")
-        pos <- move_p1(map = map, position = pos, direction = dire, shift = list_instr$V2[k])
+        pos <- move_p1(
+            map = map,
+            position = pos,
+            direction = dire,
+            shift = list_instr$V2[k]
+        )
         tab_pos <- rbind(tab_pos, pos)
         # cat("New position : ", pos, "\n")
     }
@@ -379,11 +437,18 @@ solve_day22_part2 <- function(data_notes) {
         # print(list_instr[k, ])
         # cat("Actual direction : ", pos[[4]], "\n")
         if (k > 1) {
-            pos[[4]] <- new_direction(direction = pos[[4]], instruction = list_instr$V1[k])
+            pos[[4]] <- new_direction(
+                direction = pos[[4]],
+                instruction = list_instr$V1[k]
+            )
             # cat("New direction : ", pos[[4]], "\n")
         }
         # cat("Déplacement : ", list_instr$V2[k], "\n")
-        pos <- move_p2(all_cubes = list_cubes, position = pos, shift = list_instr$V2[k])
+        pos <- move_p2(
+            all_cubes = list_cubes,
+            position = pos,
+            shift = list_instr$V2[k]
+        )
 
         tab_pos <- rbind(tab_pos, c(pos[[1]], pos[[2]], pos[[3]]))
         # print(pos)
@@ -392,7 +457,9 @@ solve_day22_part2 <- function(data_notes) {
 
     ordre <- c("right", "down", "left", "up")
     print(pos)
-    return(1000 * pos[[1]] + 4 * (pos[[2]] + 100) + which(ordre == pos[[4]]) - 1)
+    return(
+        1000 * pos[[1]] + 4 * (pos[[2]] + 100) + which(ordre == pos[[4]]) - 1
+    )
 }
 
 # Execution --------------------------------------------------------------------

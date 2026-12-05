@@ -10,8 +10,11 @@
 # Import data ------------------------------------------------------------------
 
 worksheet <- readLines(file.path("2025", "Day06", "problems.txt"))
-worksheet_example <- readLines(file.path("2025", "Day06",
-                                         "problems_example.txt"))
+worksheet_example <- readLines(file.path(
+    "2025",
+    "Day06",
+    "problems_example.txt"
+))
 
 
 # Déclaration fonction ---------------------------------------------------------

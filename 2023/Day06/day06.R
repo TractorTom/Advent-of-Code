@@ -5,7 +5,6 @@
 ##  DAY 06  ##
 ##############
 
-
 # Import data -------------------------------------------------------------
 
 race <- readLines("./2023/Day06/race.txt") |>
@@ -22,7 +21,7 @@ get_charge <- function(time, distance) {
     b <- -time
     c <- distance
 
-    delta <- b ** 2 - 4 * a * c
+    delta <- b**2 - 4 * a * c
 
     ch1 <- (-b - sqrt(delta)) / 2
     ch2 <- (-b + sqrt(delta)) / 2
@@ -35,10 +34,13 @@ solve_day06_part1 <- function(data_race) {
         X = seq_len(ncol(data_race)),
         FUN.VALUE = numeric(1),
         FUN = \(i) {
-            get_charge(time = data_race["Time", i],
-                       distance = data_race["Distance", i])
+            get_charge(
+                time = data_race["Time", i],
+                distance = data_race["Distance", i]
+            )
         }
-    ) |> prod()
+    ) |>
+        prod()
 }
 
 solve_day06_part2 <- function(data_race) {

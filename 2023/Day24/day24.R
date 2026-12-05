@@ -37,8 +37,9 @@ init <- function(data_trajectories) {
 }
 
 find_intersect <- function(hail_i, hail_j, mini, maxi) {
-
-    if (hail_i[1, 7] == hail_j[1, 7]) return(FALSE)
+    if (hail_i[1, 7] == hail_j[1, 7]) {
+        return(FALSE)
+    }
 
     x_int <- (hail_i[1, 8] - hail_j[1, 8]) / (hail_j[1, 7] - hail_i[1, 7])
     y_int <- hail_i[1, 7] * x_int + hail_i[1, 8]
@@ -46,12 +47,14 @@ find_intersect <- function(hail_i, hail_j, mini, maxi) {
     time_crashed_i <- ((x_int - hail_i[1, 1]) / hail_i[1, 4])
     time_crashed_j <- ((x_int - hail_j[1, 1]) / hail_j[1, 4])
 
-    return(x_int >= mini
-           && y_int >= mini
-           && x_int <= maxi
-           && y_int <= maxi
-           && time_crashed_j >= 0
-           && time_crashed_i >= 0)
+    return(
+        x_int >= mini &&
+            y_int >= mini &&
+            x_int <= maxi &&
+            y_int <= maxi &&
+            time_crashed_j >= 0 &&
+            time_crashed_i >= 0
+    )
 }
 
 solve_day24_part1 <- function(data_trajectories, mini, maxi) {
@@ -88,9 +91,11 @@ solve_day24_part2 <- function(data_trajectories) {
     mod_x_y <- lm(formula = -c5 ~ c0 + c1 + c2 + c3, data = data_x_y)
     mod_x_z <- lm(formula = -c5 ~ c0 + c1 + c2 + c3, data = data_x_z)
 
-    return(as.numeric(mod_x_y$coefficients["c1"]
-                      + mod_x_y$coefficients["c3"]
-                      + mod_x_z$coefficients["c3"]))
+    return(as.numeric(
+        mod_x_y$coefficients["c1"] +
+            mod_x_y$coefficients["c3"] +
+            mod_x_z$coefficients["c3"]
+    ))
 }
 
 

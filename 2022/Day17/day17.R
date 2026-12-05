@@ -5,7 +5,6 @@
 ##  DAY 17  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 jet_pattern <- readLines("./2022/Day17/jet_pattern.txt")
@@ -22,8 +21,10 @@ decale_bas <- function(playground, rock, coord) {
 
     for (y in seq_len(nrow(rock))) {
         for (x in seq_len(ncol(rock))) {
-            if (rock[y, x] == "#"
-                && playground[y + coord[1] - 1 - 1, x + coord[2] - 1] == "#") {
+            if (
+                rock[y, x] == "#" &&
+                    playground[y + coord[1] - 1 - 1, x + coord[2] - 1] == "#"
+            ) {
                 return(FALSE)
             }
         }
@@ -40,8 +41,10 @@ decale_gauche <- function(playground, rock, coord) {
 
     for (y in seq_len(nrow(rock))) {
         for (x in seq_len(ncol(rock))) {
-            if (rock[y, x] == "#"
-                && playground[y + coord[1] - 1, x + coord[2] - 1 - 1] == "#") {
+            if (
+                rock[y, x] == "#" &&
+                    playground[y + coord[1] - 1, x + coord[2] - 1 - 1] == "#"
+            ) {
                 return(FALSE)
             }
         }
@@ -58,8 +61,10 @@ decale_droite <- function(playground, rock, coord) {
 
     for (y in seq_len(nrow(rock))) {
         for (x in seq_len(ncol(rock))) {
-            if (rock[y, x] == "#"
-                && playground[y + coord[1] - 1, x + coord[2] - 1 + 1] == "#") {
+            if (
+                rock[y, x] == "#" &&
+                    playground[y + coord[1] - 1, x + coord[2] - 1 + 1] == "#"
+            ) {
                 return(FALSE)
             }
         }
@@ -73,8 +78,11 @@ get_height <- function(data_jet, tot_rock) {
     kinds_rock <- list(
         matrix(c("#", "#", "#", "#"), nrow = 1),
         matrix(c(".", "#", ".", "#", "#", "#", ".", "#", "."), nrow = 3),
-        matrix(c("#", "#", "#", ".", ".", "#", ".", ".", "#"), nrow = 3,
-               byrow = TRUE),
+        matrix(
+            c("#", "#", "#", ".", ".", "#", ".", ".", "#"),
+            nrow = 3,
+            byrow = TRUE
+        ),
         matrix(c("#", "#", "#", "#"), ncol = 1),
         matrix(c("#", "#", "#", "#"), ncol = 2)
     )
@@ -92,9 +100,11 @@ get_height <- function(data_jet, tot_rock) {
 
             # Décalage horizontal
             index <- index + 1
-            sbl <- substr(x = data_jet,
-                          start = (index %% nchar(data_jet)) + 1,
-                          stop = (index %% nchar(data_jet)) + 1)
+            sbl <- substr(
+                x = data_jet,
+                start = (index %% nchar(data_jet)) + 1,
+                stop = (index %% nchar(data_jet)) + 1
+            )
 
             if (sbl == "<" && decale_gauche(playground, rock, coord)) {
                 coord[2] <- coord[2] - 1
@@ -123,8 +133,11 @@ get_freq <- function(data_jet) {
     kinds_rock <- list(
         matrix(c("#", "#", "#", "#"), nrow = 1),
         matrix(c(".", "#", ".", "#", "#", "#", ".", "#", "."), nrow = 3),
-        matrix(c("#", "#", "#", ".", ".", "#", ".", ".", "#"), nrow = 3,
-               byrow = TRUE),
+        matrix(
+            c("#", "#", "#", ".", ".", "#", ".", ".", "#"),
+            nrow = 3,
+            byrow = TRUE
+        ),
         matrix(c("#", "#", "#", "#"), ncol = 1),
         matrix(c("#", "#", "#", "#"), ncol = 2)
     )
@@ -144,9 +157,11 @@ get_freq <- function(data_jet) {
 
             # Décalage horizontal
             index <- index + 1
-            sbl <- substr(x = data_jet,
-                          start = (index %% nchar(data_jet)) + 1,
-                          stop = (index %% nchar(data_jet)) + 1)
+            sbl <- substr(
+                x = data_jet,
+                start = (index %% nchar(data_jet)) + 1,
+                stop = (index %% nchar(data_jet)) + 1
+            )
 
             if (sbl == "<" && decale_gauche(playground, rock, coord)) {
                 coord[2] <- coord[2] - 1
@@ -206,7 +221,9 @@ get_height2 <- function(data_jet, val) {
     heigh_end <- get_height(
         data_jet = data_jet,
         tot_rock = init + periode + reste
-    ) - height_init - height_periode
+    ) -
+        height_init -
+        height_periode
 
     return(height_init + height_periode * nb_periode + heigh_end)
 }

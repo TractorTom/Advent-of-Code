@@ -5,7 +5,6 @@
 ##  DAY 01  ##
 ##############
 
-
 # Import data -------------------------------------------------------------
 
 calibration <- readLines("./2023/Day01/calibration.txt")
@@ -16,7 +15,9 @@ calibration_example2 <- readLines("./2023/Day01/calibration_example2.txt")
 # Déclaration fonction ----------------------------------------------------
 
 str_rev <- function(x) {
-    if (length(x) == 0) return(x)
+    if (length(x) == 0) {
+        return(x)
+    }
     return(c(
         strsplit(x[1], "")[[1]] |>
             rev() |>
@@ -25,8 +26,17 @@ str_rev <- function(x) {
     ))
 }
 
-number_letter <- c("one", "two", "three", "four", "five",
-                   "six", "seven", "eight", "nine")
+number_letter <- c(
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine"
+)
 n <- max(nchar(number_letter))
 str_number_letter <- str_rev(number_letter)
 

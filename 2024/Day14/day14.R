@@ -7,7 +7,6 @@
 ##  DAY 14  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 robots <- readLines(file.path("2024", "Day14", "robots.txt"))
@@ -20,10 +19,12 @@ source(file.path("R", "utils.R"))
 
 read_robots_data <- function(input_robots) {
     pattern <- "^p=(-?\\d+),(-?\\d+) v=(-?\\d+),(-?\\d+)$"
-    proto <- list(x_init = integer(),
-                  y_init = integer(),
-                  vx = integer(),
-                  vy = integer())
+    proto <- list(
+        x_init = integer(),
+        y_init = integer(),
+        vx = integer(),
+        vy = integer()
+    )
     data_robots <- input_robots[input_robots != ""] |>
         extract_regex(pattern, proto)
     data_robots[["x"]] <- data_robots[["x_init"]] + 1L
@@ -40,8 +41,14 @@ visualize <- function(data_robots, dimensions) {
 }
 
 teleport <- function(data_robots, dimensions, seconds) {
-    data_robots[["x"]] <- (data_robots[["x_init"]] + data_robots[["vx"]] * seconds) %% dimensions[[1L]] + 1L
-    data_robots[["y"]] <- (data_robots[["y_init"]] + data_robots[["vy"]] * seconds) %% dimensions[[2L]] + 1L
+    data_robots[["x"]] <- (data_robots[["x_init"]] +
+        data_robots[["vx"]] * seconds) %%
+        dimensions[[1L]] +
+        1L
+    data_robots[["y"]] <- (data_robots[["y_init"]] +
+        data_robots[["vy"]] * seconds) %%
+        dimensions[[2L]] +
+        1L
 
     return(data_robots)
 }
@@ -51,29 +58,39 @@ solve_day14_part1 <- function(input_robots, dimensions) {
         teleport(dimensions, 100L)
 
     safety_factor <- prod(
-        sum(data_robots[["x"]] <= dimensions[[1L]] %/% 2L
-            & data_robots[["y"]] <= dimensions[[2L]] %/% 2L),
-        sum(data_robots[["x"]] <= dimensions[[1L]] %/% 2L
-            & data_robots[["y"]] >= 2L + dimensions[[2L]] %/% 2L),
-        sum(data_robots[["x"]] >= 2L + dimensions[[1L]] %/% 2L
-            & data_robots[["y"]] <= dimensions[[2L]] %/% 2L),
-        sum(data_robots[["x"]] >= 2L + dimensions[[1L]] %/% 2L
-            & data_robots[["y"]] >= 2L + dimensions[[2L]] %/% 2L)
+        sum(
+            data_robots[["x"]] <= dimensions[[1L]] %/% 2L &
+                data_robots[["y"]] <= dimensions[[2L]] %/% 2L
+        ),
+        sum(
+            data_robots[["x"]] <= dimensions[[1L]] %/% 2L &
+                data_robots[["y"]] >= 2L + dimensions[[2L]] %/% 2L
+        ),
+        sum(
+            data_robots[["x"]] >= 2L + dimensions[[1L]] %/% 2L &
+                data_robots[["y"]] <= dimensions[[2L]] %/% 2L
+        ),
+        sum(
+            data_robots[["x"]] >= 2L + dimensions[[1L]] %/% 2L &
+                data_robots[["y"]] >= 2L + dimensions[[2L]] %/% 2L
+        )
     )
 
     return(safety_factor)
 }
 
 solve_day14_part2 <- function(input_robots, dimensions) {
-
     data_robots <- read_robots_data(input_robots)
 
     all_density <- NULL
     for (seconds in seq_len(prod(dimensions))) {
         data_robots <- data_robots |>
             teleport(dimensions, seconds)
-        density_seconds <- (sum(data_robots[["y"]] + 2L * data_robots[["x"]] <= 100L) +
-                                sum(data_robots[["y"]] - 2L * data_robots[["x"]] <= -100L)) / nrow(data_robots)
+        density_seconds <- (sum(
+            data_robots[["y"]] + 2L * data_robots[["x"]] <= 100L
+        ) +
+            sum(data_robots[["y"]] - 2L * data_robots[["x"]] <= -100L)) /
+            nrow(data_robots)
         all_density <- c(all_density, density_seconds)
     }
     names(all_density) <- seq_len(prod(dimensions))

@@ -5,7 +5,6 @@
 ##  DAY 18  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 lava_droplet <- read.table("./2022/Day18/lava_droplet.txt", sep = ",")
@@ -35,11 +34,15 @@ init_cartography <- function(data_droplet) {
     min_y <- min(data_droplet$V2)
     min_z <- min(data_droplet$V2)
 
-    map <- array(0, dim = c(
-        max(data_droplet$V1) - min_x + 1,
-        max(data_droplet$V2) - min_y + 1,
-        max(data_droplet$V3) - min_z + 1
-    ) + 2)
+    map <- array(
+        0,
+        dim = c(
+            max(data_droplet$V1) - min_x + 1,
+            max(data_droplet$V2) - min_y + 1,
+            max(data_droplet$V3) - min_z + 1
+        ) +
+            2
+    )
 
     for (cube in seq_len(nrow(data_droplet))) {
         map[
@@ -55,7 +58,6 @@ init_cartography <- function(data_droplet) {
 color_space <- function(starting, val, map) {
     pile <- list(starting)
     while (length(pile) > 0) {
-
         pos <- pile[[1]]
         pile <- pile[-1]
 
@@ -66,11 +68,21 @@ color_space <- function(starting, val, map) {
         if (map[x, y, z] == 0) {
             map[x, y, z] <- val
 
-            if (x > 1) pile <- c(pile, list(c(x - 1, y, z)))
-            if (y > 1) pile <- c(pile, list(c(x, y - 1, z)))
-            if (z > 1) pile <- c(pile, list(c(x, y, z - 1)))
-            if (x < dim(map)[1]) pile <- c(pile, list(c(x + 1, y, z)))
-            if (y < dim(map)[2]) pile <- c(pile, list(c(x, y + 1, z)))
+            if (x > 1) {
+                pile <- c(pile, list(c(x - 1, y, z)))
+            }
+            if (y > 1) {
+                pile <- c(pile, list(c(x, y - 1, z)))
+            }
+            if (z > 1) {
+                pile <- c(pile, list(c(x, y, z - 1)))
+            }
+            if (x < dim(map)[1]) {
+                pile <- c(pile, list(c(x + 1, y, z)))
+            }
+            if (y < dim(map)[2]) {
+                pile <- c(pile, list(c(x, y + 1, z)))
+            }
             if (z < dim(map)[3]) pile <- c(pile, list(c(x, y, z + 1)))
         }
     }

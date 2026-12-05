@@ -7,7 +7,6 @@
 ##  DAY 13  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 claws <- readLines(file.path("2024", "Day13", "claws.txt"))
@@ -28,7 +27,9 @@ read_claws_data <- function(input_claws) {
 }
 
 solve_equation <- function(mat) {
-    if (det(mat) == 0L) return(NULL)
+    if (det(mat) == 0L) {
+        return(NULL)
+    }
     return((solve(mat) * det(mat)) |> round())
 }
 

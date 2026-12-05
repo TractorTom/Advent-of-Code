@@ -5,7 +5,6 @@
 ##  DAY 02  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 reports <- readLines(file.path("2024", "Day02", "report.txt"))
@@ -28,11 +27,11 @@ is_safe <- function(report) {
 }
 
 is_safe2 <- function(report) {
-    safe <- is_safe(report) || lapply(X = -seq_along(report),
-                                      FUN = \(a) report[a]) |>
-        lapply(is_safe) |>
-        unlist() |>
-        any()
+    safe <- is_safe(report) ||
+        lapply(X = -seq_along(report), FUN = \(a) report[a]) |>
+            lapply(is_safe) |>
+            unlist() |>
+            any()
     return(safe)
 }
 

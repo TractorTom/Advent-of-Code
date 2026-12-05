@@ -7,14 +7,12 @@
 ##  DAY 18  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 datax <- readLines(file.path("2024", "Day18", "data.txt"))
 datax_example <- readLines(file.path("2024", "Day18", "data_example.txt"))
 # datax_example2 <- readLines(file.path("2024", "Day18", "data_example2.txt"))
 # datax_example3 <- readLines(file.path("2024", "Day18", "data_example3.txt"))
-
 
 # Déclaration fonction ---------------------------------------------------------
 
@@ -37,8 +35,12 @@ insert <- function(liste, elt) {
     while (k <= length(liste) && liste[[k]][3] < elt[3]) {
         k <- k + 1
     }
-    if (k == 1) return(c(list(elt), liste))
-    if (k == (length(liste) + 1)) return(c(liste, list(elt)))
+    if (k == 1) {
+        return(c(list(elt), liste))
+    }
+    if (k == (length(liste) + 1)) {
+        return(c(liste, list(elt)))
+    }
     return(c(liste[1:(k - 1)], list(elt), liste[k:length(liste)]))
 }
 #
@@ -159,7 +161,13 @@ for (id_block in seq_along(list_blocks)) {
         color_grid[block[1], block[2]] <- next_col
         next_col <- next_col + 1L
     }
-    png(filename = paste0("2024/Day18/img/img_", sprintf("%04d", id_block), ".png"))
+    png(
+        filename = paste0(
+            "2024/Day18/img/img_",
+            sprintf("%04d", id_block),
+            ".png"
+        )
+    )
     print(image(color_grid))
     dev.off()
 }
@@ -181,8 +189,7 @@ img_animated <- image_animate(img_joined, fps = 20)
 img_animated
 
 ## save to disk
-image_write(image = img_animated,
-            path = "2024/Day18/img/datax.gif")
+image_write(image = img_animated, path = "2024/Day18/img/datax.gif")
 
 # Execution --------------------------------------------------------------------
 
@@ -190,7 +197,6 @@ image_write(image = img_animated,
 
 # solve_day18_part1(datax_example)
 # solve_day18_part1(datax)
-
 
 ## Part 2 ----------------------------------------------------------------------
 

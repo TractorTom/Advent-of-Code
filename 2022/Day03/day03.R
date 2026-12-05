@@ -5,7 +5,6 @@
 ##  DAY 03  ##
 ##############
 
-
 # Import data -------------------------------------------------------------
 
 rucksack <- read.table("./2022/Day03/rucksack.txt")
@@ -34,7 +33,8 @@ solve_day03_part1 <- function(data_rucksack) {
                 stop = nchar(content)
             ),
             common_item = purrr::map2_chr(
-                .x = first_compartment, .y = second_compartment,
+                .x = first_compartment,
+                .y = second_compartment,
                 .f = \(x, y) {
                     intersect(
                         strsplit(x, "") |> unlist(),
@@ -53,10 +53,12 @@ solve_day03_part2 <- function(data_rucksack) {
         dplyr::rename(content = 1) |>
         dplyr::mutate(group = rep(1:(dplyr::n() / 3), each = 3)) |>
         dplyr::group_by(group) |>
-        dplyr::summarise(common_item = Reduce(
-            f = intersect,
-            x = strsplit(content, "")
-        )) |>
+        dplyr::summarise(
+            common_item = Reduce(
+                f = intersect,
+                x = strsplit(content, "")
+            )
+        ) |>
         merge(y = priority, by.x = "common_item", by.y = "letter") |>
         dplyr::pull(priority) |>
         sum()

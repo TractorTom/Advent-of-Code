@@ -5,7 +5,6 @@
 ##  DAY 15  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 beacons <- read.table("./2022/Day15/beacons.txt")
@@ -32,14 +31,18 @@ get_one_frontier <- function(sensor) {
     distance <- sensor$distance
 
     data.frame(
-        x = sx + c(
-            seq(-distance, distance + 1),
-            seq(-distance - 1, distance)
-        ),
-        y = sy + c(
-            seq(1, distance + 1), seq(distance, 0),
-            -seq(0, distance + 1), -seq(distance, 1)
-        )
+        x = sx +
+            c(
+                seq(-distance, distance + 1),
+                seq(-distance - 1, distance)
+            ),
+        y = sy +
+            c(
+                seq(1, distance + 1),
+                seq(distance, 0),
+                -seq(0, distance + 1),
+                -seq(distance, 1)
+            )
     )
 }
 
@@ -74,10 +77,8 @@ solve_day15_part2 <- function(data_beacons, borne) {
 
     while (idx_sensor <= nrow(data_beacons) && any(dim(fr_temp) == 0)) {
         fr <- get_one_frontier(data_beacons[idx_sensor, ])
-        fr_temp <- fr |> subset((x >= 0)
-                                & (x <= borne)
-                                & (y >= 0)
-                                & (y <= borne))
+        fr_temp <- fr |>
+            subset((x >= 0) & (x <= borne) & (y >= 0) & (y <= borne))
         idx_sensor2 <- 1
 
         while (idx_sensor2 <= nrow(data_beacons) && all(dim(fr_temp) > 0)) {
@@ -86,7 +87,8 @@ solve_day15_part2 <- function(data_beacons, borne) {
                 fr_temp <- fr_temp |>
                     subset(
                         (abs(x - data_beacons[idx_sensor2, ]$sx) +
-                             abs(y - data_beacons[idx_sensor2, ]$sy)) > dist_i
+                            abs(y - data_beacons[idx_sensor2, ]$sy)) >
+                            dist_i
                     )
             }
             idx_sensor2 <- idx_sensor2 + 1

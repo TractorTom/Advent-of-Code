@@ -7,22 +7,29 @@
 ##  DAY 22  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 secrets <- readLines(file.path("2024", "Day22", "secrets.txt"))
 secrets_example <- readLines(file.path("2024", "Day22", "secrets_example.txt"))
-secrets_example2 <- readLines(file.path("2024", "Day22", "secrets_example2.txt"))
+secrets_example2 <- readLines(file.path(
+    "2024",
+    "Day22",
+    "secrets_example2.txt"
+))
 
 
 # Déclaration fonction ---------------------------------------------------------
 
 to_base2 <- function(n) {
-    if (n == 0L) return(0L)
-    if (n == 1L) return(1L)
+    if (n == 0L) {
+        return(0L)
+    }
+    if (n == 1L) {
+        return(1L)
+    }
     s <- NULL
     l <- floor(log(n) / log(2L)) + 1L
-    for (j in 2L ** (rev(seq_len(l) - 1L))) {
+    for (j in 2L**(rev(seq_len(l) - 1L))) {
         if (j <= n) {
             n <- n - j
             s <- c(1L, s)
@@ -34,20 +41,26 @@ to_base2 <- function(n) {
 }
 
 to_base10 <- function(s) {
-    n <- sum(s * 2L ** (seq_along(s) - 1L))
+    n <- sum(s * 2L**(seq_along(s) - 1L))
     return(n)
 }
 
 xor_gate <- function(a, b) {
     delta_l <- length(a) - length(b)
-    if (delta_l > 0L) b <- c(b, rep(0L, delta_l))
-    if (delta_l < 0L) a <- c(a, rep(0L, -delta_l))
+    if (delta_l > 0L) {
+        b <- c(b, rep(0L, delta_l))
+    }
+    if (delta_l < 0L) {
+        a <- c(a, rep(0L, -delta_l))
+    }
 
     return(xor(a, b))
 }
 
 mix <- function(a, n) {
-    if (n > 0L) return(xor_gate(a, c(rep(0L, n), a)))
+    if (n > 0L) {
+        return(xor_gate(a, c(rep(0L, n), a)))
+    }
     if (n < 0L) return(xor_gate(a, a[-seq_len(-n)]))
 }
 
@@ -93,15 +106,19 @@ compute_prices_by_changes <- function(prices) {
         one_price <- array(data = -1L, dim = rep(19L, 4L))
         changes <- diff(price_series) + 10L
         for (k in seq_len(length(price_series) - 4L)) {
-            val <- one_price[changes[k],
-                             changes[k + 1L],
-                             changes[k + 2L],
-                             changes[k + 3L]]
+            val <- one_price[
+                changes[k],
+                changes[k + 1L],
+                changes[k + 2L],
+                changes[k + 3L]
+            ]
             if (val == -1L) {
-                one_price[changes[k],
-                          changes[k + 1L],
-                          changes[k + 2L],
-                          changes[k + 3L]] <- price_series[k + 4L]
+                one_price[
+                    changes[k],
+                    changes[k + 1L],
+                    changes[k + 2L],
+                    changes[k + 3L]
+                ] <- price_series[k + 4L]
             }
         }
         one_price[one_price == -1L] <- 0L

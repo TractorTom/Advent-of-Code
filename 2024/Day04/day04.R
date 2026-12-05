@@ -7,7 +7,6 @@
 ##  DAY 04  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 words <- readLines(file.path("2024", "Day04", "words.txt"))
@@ -49,7 +48,6 @@ count_xmas <- function(x) {
 }
 
 solve_day04_part1 <- function(data_words) {
-
     words_matrix <- data_words |>
         strsplit(split = "", fixed = TRUE) |>
         do.call(what = rbind)
@@ -87,7 +85,6 @@ solve_day04_part1 <- function(data_words) {
 }
 
 solve_day04_part2 <- function(data_words) {
-
     words_matrix <- data_words |>
         strsplit(split = "", fixed = TRUE) |>
         do.call(what = rbind)
@@ -99,8 +96,11 @@ solve_day04_part2 <- function(data_words) {
             diagonal <- paste0(diag(mini_matrix), collapse = "")
             anti_diagonal <- paste0(diag(mini_matrix[3L:1L, ]), collapse = "")
 
-            if (diagonal %in% c("MAS", "SAM")
-                && anti_diagonal %in% c("MAS", "SAM")) {
+            if (
+                diagonal %in%
+                    c("MAS", "SAM") &&
+                    anti_diagonal %in% c("MAS", "SAM")
+            ) {
                 count_x_mas <- count_x_mas + 1L
             }
         }

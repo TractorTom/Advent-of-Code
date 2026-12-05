@@ -74,20 +74,23 @@ count_paths <- function(map, part1, part2) {
 
         somme_path <- 0
         for (sommet_dest in dests) {
-            somme_path <- somme_path + aux_rec(
-                sommet = sommet_dest,
-                prin_sommets = prin_sommets2,
-                comp_sommets = comp_sommets2
-            )
+            somme_path <- somme_path +
+                aux_rec(
+                    sommet = sommet_dest,
+                    prin_sommets = prin_sommets2,
+                    comp_sommets = comp_sommets2
+                )
         }
 
         return(somme_path)
     }
 
     if (part1) {
-        return(aux_rec(sommet = "start",
-                       prin_sommets = map$sommet,
-                       comp_sommets = NULL))
+        return(aux_rec(
+            sommet = "start",
+            prin_sommets = map$sommet,
+            comp_sommets = NULL
+        ))
     } else if (part2) {
         return(aux_rec(
             sommet = "start",

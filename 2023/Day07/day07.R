@@ -5,7 +5,6 @@
 ##  DAY 07  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 hands <- read.table("./2023/Day07/poker_hands.txt")
@@ -59,19 +58,19 @@ sort_cards <- function(data_cards, J_value) {
 }
 
 solve_day07_part1 <- function(data_cards) {
-    data_cards$rank <- vapply(X = data_cards$V1,
-                              FUN = type,
-                              FUN.VALUE = numeric(1))
+    data_cards$rank <- vapply(
+        X = data_cards$V1,
+        FUN = type,
+        FUN.VALUE = numeric(1)
+    )
     data_cards <- sort_cards(data_cards, J_value = "b")
 
     return(sum(seq_len(nrow(data_cards)) * data_cards$V2))
 }
 
 type_p2 <- function(hand) {
-
     type_record <- type(hand)
     if (grepl("J", hand)) {
-
         all_cards <- strsplit(hand, split = "") |> unlist()
 
         for (val in all_cards) {
@@ -90,9 +89,11 @@ type_p2 <- function(hand) {
 }
 
 solve_day07_part2 <- function(data_cards) {
-    data_cards$rank <- vapply(X = data_cards$V1,
-                              FUN = type_p2,
-                              FUN.VALUE = numeric(1))
+    data_cards$rank <- vapply(
+        X = data_cards$V1,
+        FUN = type_p2,
+        FUN.VALUE = numeric(1)
+    )
     data_cards <- sort_cards(data_cards, J_value = "1")
 
     return(sum(seq_len(nrow(data_cards)) * data_cards$V2))

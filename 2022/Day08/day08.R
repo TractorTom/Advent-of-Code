@@ -5,7 +5,6 @@
 ##  DAY 08  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 forest <- readLines("./2022/Day08/forest.txt")
@@ -106,13 +105,17 @@ get_best_view <- function(matrix_forest) {
     vapply(
         X = seq_len(n),
         FUN = function(x1) {
-            vapply(X = seq_len(n),
-                   FUN = get_scenic_score,
-                   matrix_forest = matrix_forest, x = x1,
-                   FUN.VALUE = numeric(1))
+            vapply(
+                X = seq_len(n),
+                FUN = get_scenic_score,
+                matrix_forest = matrix_forest,
+                x = x1,
+                FUN.VALUE = numeric(1)
+            )
         },
         FUN.VALUE = numeric(n)
-    ) |> max()
+    ) |>
+        max()
 }
 
 

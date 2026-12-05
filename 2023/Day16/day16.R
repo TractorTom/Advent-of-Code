@@ -5,7 +5,6 @@
 ##  DAY 16  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 contraption <- readLines("./2023/Day16/contraption.txt")
@@ -16,17 +15,13 @@ contraption_example <- readLines("./2023/Day16/contraption_example.txt")
 
 count_tiles <- function(data_contraption, first_situation) {
     n <- nrow(data_contraption)
-    energized_field <- lapply(X = 1:4,
-                              FUN = \(x) {
-                                  matrix(data = 0,
-                                         ncol = n,
-                                         nrow = n)
-                              })
+    energized_field <- lapply(X = 1:4, FUN = \(x) {
+        matrix(data = 0, ncol = n, nrow = n)
+    })
     names(energized_field) <- c("up", "down", "left", "right")
     stack <- list(first_situation)
 
     while (length(stack) > 0) {
-
         situation <- stack[[1]]
         stack <- stack[-1]
 
@@ -34,54 +29,60 @@ count_tiles <- function(data_contraption, first_situation) {
         y <- situation[[2]]
         direction <- situation[[3]]
 
-        new_x <- x + switch(direction,
-                            "right" = 0,
-                            "left" = 0,
-                            "up" = -1,
-                            "down" = 1)
-        new_y <- y + switch(direction,
-                            "right" = 1,
-                            "left" = -1,
-                            "up" = 0,
-                            "down" = 0)
+        new_x <- x +
+            switch(direction, "right" = 0, "left" = 0, "up" = -1, "down" = 1)
+        new_y <- y +
+            switch(direction, "right" = 1, "left" = -1, "up" = 0, "down" = 0)
 
-        if (new_x > 0 && new_x <= n && new_y > 0 && new_y <= n
-            && (energized_field[[direction]][new_x, new_y] == 0)) {
-
+        if (
+            new_x > 0 &&
+                new_x <= n &&
+                new_y > 0 &&
+                new_y <= n &&
+                (energized_field[[direction]][new_x, new_y] == 0)
+        ) {
             energized_field[[direction]][new_x, new_y] <- 1
             tile <- data_contraption[new_x, new_y]
 
             if (tile == ".") {
                 stack <- c(stack, list(list(new_x, new_y, direction)))
             } else if (tile == "/") {
-                new_direction <- switch(direction,
-                                        "right" = "up",
-                                        "left" = "down",
-                                        "up" = "right",
-                                        "down" = "left")
+                new_direction <- switch(
+                    direction,
+                    "right" = "up",
+                    "left" = "down",
+                    "up" = "right",
+                    "down" = "left"
+                )
                 stack <- c(stack, list(list(new_x, new_y, new_direction)))
             } else if (tile == "\\") {
-                new_direction <- switch(direction,
-                                        "left" = "up",
-                                        "right" = "down",
-                                        "up" = "left",
-                                        "down" = "right")
+                new_direction <- switch(
+                    direction,
+                    "left" = "up",
+                    "right" = "down",
+                    "up" = "left",
+                    "down" = "right"
+                )
                 stack <- c(stack, list(list(new_x, new_y, new_direction)))
             } else if (tile == "-") {
                 if (direction %in% c("left", "right")) {
                     stack <- c(stack, list(list(new_x, new_y, direction)))
                 } else {
-                    stack <- c(stack,
-                               list(list(new_x, new_y, "left")),
-                               list(list(new_x, new_y, "right")))
+                    stack <- c(
+                        stack,
+                        list(list(new_x, new_y, "left")),
+                        list(list(new_x, new_y, "right"))
+                    )
                 }
             } else if (tile == "|") {
                 if (direction %in% c("up", "down")) {
                     stack <- c(stack, list(list(new_x, new_y, direction)))
                 } else {
-                    stack <- c(stack,
-                               list(list(new_x, new_y, "up")),
-                               list(list(new_x, new_y, "down")))
+                    stack <- c(
+                        stack,
+                        list(list(new_x, new_y, "up")),
+                        list(list(new_x, new_y, "down"))
+                    )
                 }
             }
         }
@@ -91,7 +92,6 @@ count_tiles <- function(data_contraption, first_situation) {
 }
 
 solve_day16_part1 <- function(data_contraption) {
-
     data_contraption <- data_contraption |>
         strsplit(split = "") |>
         do.call(what = rbind)
@@ -100,7 +100,6 @@ solve_day16_part1 <- function(data_contraption) {
 }
 
 solve_day16_part2 <- function(data_contraption) {
-
     data_contraption <- data_contraption |>
         strsplit(split = "") |>
         do.call(what = rbind)

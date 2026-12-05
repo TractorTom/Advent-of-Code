@@ -5,7 +5,6 @@
 ##  DAY 10  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 maze <- readLines("./2023/Day10/pipe_maze.txt")
@@ -21,33 +20,46 @@ maze_example5 <- readLines("./2023/Day10/pipe_maze_example5.txt")
 init <- function(data_maze) {
     n_col <- nchar(data_maze[1])
     n_row <- length(data_maze)
-    return(data_maze |>
-               strsplit(split = "") |>
-               unlist() |>
-               matrix(nrow = n_row, ncol = n_col, byrow = TRUE) |>
-               rbind(".", ... = _, ".") |>
-               cbind(".", ... = _, "."))
+    return(
+        data_maze |>
+            strsplit(split = "") |>
+            unlist() |>
+            matrix(nrow = n_row, ncol = n_col, byrow = TRUE) |>
+            rbind(".", ... = _, ".") |>
+            cbind(".", ... = _, ".")
+    )
 }
 
 next_move <- function(last_move, pipe) {
-
     if (pipe == "-") {
-        if (last_move == "left") return("left")
+        if (last_move == "left") {
+            return("left")
+        }
         if (last_move == "right") return("right")
     } else if (pipe == "|") {
-        if (last_move == "up") return("up")
+        if (last_move == "up") {
+            return("up")
+        }
         if (last_move == "down") return("down")
     } else if (pipe == "L") {
-        if (last_move == "left") return("up")
+        if (last_move == "left") {
+            return("up")
+        }
         if (last_move == "down") return("right")
     } else if (pipe == "J") {
-        if (last_move == "down") return("left")
+        if (last_move == "down") {
+            return("left")
+        }
         if (last_move == "right") return("up")
     } else if (pipe == "7") {
-        if (last_move == "right") return("down")
+        if (last_move == "right") {
+            return("down")
+        }
         if (last_move == "up") return("left")
     } else if (pipe == "F") {
-        if (last_move == "left") return("down")
+        if (last_move == "left") {
+            return("down")
+        }
         if (last_move == "up") return("right")
     }
 
@@ -55,20 +67,26 @@ next_move <- function(last_move, pipe) {
 }
 
 next_pos <- function(last_pos, move) {
-
     x <- last_pos[1]
     y <- last_pos[2]
 
-    if (move == "up") return(c(x - 1, y))
-    if (move == "down") return(c(x + 1, y))
-    if (move == "left") return(c(x, y - 1))
-    if (move == "right") return(c(x, y + 1))
+    if (move == "up") {
+        return(c(x - 1, y))
+    }
+    if (move == "down") {
+        return(c(x + 1, y))
+    }
+    if (move == "left") {
+        return(c(x, y - 1))
+    }
+    if (move == "right") {
+        return(c(x, y + 1))
+    }
 
     stop("Wrong move")
 }
 
 find_start <- function(data_maze) {
-
     n_row <- nrow(data_maze)
     S_pos <- which(data_maze == "S")
     x_init <- ((S_pos - 1) %% n_row) + 1
@@ -78,31 +96,47 @@ find_start <- function(data_maze) {
 }
 
 find_all_direction <- function(pos, data_maze) {
-
     x <- pos[1]
     y <- pos[2]
 
     out <- NULL
 
-    if (data_maze[x - 1, y] %in% c("|", "7", "F")) out <- c(out, "up")
-    if (data_maze[x + 1, y] %in% c("|", "L", "J")) out <- c(out, "down")
-    if (data_maze[x, y - 1] %in% c("-", "L", "F")) out <- c(out, "left")
-    if (data_maze[x, y + 1] %in% c("-", "7", "J")) out <- c(out, "right")
+    if (data_maze[x - 1, y] %in% c("|", "7", "F")) {
+        out <- c(out, "up")
+    }
+    if (data_maze[x + 1, y] %in% c("|", "L", "J")) {
+        out <- c(out, "down")
+    }
+    if (data_maze[x, y - 1] %in% c("-", "L", "F")) {
+        out <- c(out, "left")
+    }
+    if (data_maze[x, y + 1] %in% c("-", "7", "J")) {
+        out <- c(out, "right")
+    }
 
     return(out)
 }
 
 find_pipe <- function(directions) {
-    if (all(directions %in% c("right", "left"))) return("-")
-    if (all(directions %in% c("up", "down"))) return("|")
-    if (all(directions %in% c("up", "right"))) return("L")
-    if (all(directions %in% c("up", "left"))) return("J")
-    if (all(directions %in% c("down", "left"))) return("7")
+    if (all(directions %in% c("right", "left"))) {
+        return("-")
+    }
+    if (all(directions %in% c("up", "down"))) {
+        return("|")
+    }
+    if (all(directions %in% c("up", "right"))) {
+        return("L")
+    }
+    if (all(directions %in% c("up", "left"))) {
+        return("J")
+    }
+    if (all(directions %in% c("down", "left"))) {
+        return("7")
+    }
     if (all(directions %in% c("down", "right"))) return("F")
 }
 
 fill_matrix <- function(data_maze) {
-
     pos_init <- find_start(data_maze)
 
     all_directions <- find_all_direction(pos_init, data_maze)
@@ -125,7 +159,6 @@ fill_matrix <- function(data_maze) {
 }
 
 count_tiles <- function(data_maze, mat) {
-
     pos_init <- find_start(data_maze)
     all_directions <- find_all_direction(pos_init, data_maze)
     data_maze[pos_init[1], pos_init[2]] <- find_pipe(all_directions)
@@ -138,14 +171,13 @@ count_tiles <- function(data_maze, mat) {
         for (col in seq_len(ncol(data_maze))) {
             if (mat[row, col] == 1) {
                 val <- data_maze[row, col]
-                condition <- ((val %in% c("|", "F", "L"))
-                              || (val == "7" && last == "F")
-                              || (val == "J" && last == "L"))
+                condition <- ((val %in% c("|", "F", "L")) ||
+                    (val == "7" && last == "F") ||
+                    (val == "J" && last == "L"))
                 if (condition) {
                     nb_front <- nb_front + 1
                     last <- val
                 }
-
             } else if (nb_front %% 2 == 1) {
                 nb_inside <- nb_inside + 1
             }

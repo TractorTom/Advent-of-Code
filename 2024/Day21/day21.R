@@ -7,7 +7,6 @@
 ##  DAY 21  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 keypad <- readLines(file.path("2024", "Day21", "keypad.txt"))
@@ -47,25 +46,37 @@ get_dir_position <- function(num) {
 }
 
 type <- function(from, to, fun, type = "num") {
-    if (from == to) return(list("A"))
+    if (from == to) {
+        return(list("A"))
+    }
 
     pos_from <- fun(from)
     pos_to <- fun(to)
 
     from_to <- pos_to - pos_from
 
-    vertical <-   rep(ifelse(from_to[[1L]] > 0L, "v", "^"), abs(from_to[[1L]]))
+    vertical <- rep(ifelse(from_to[[1L]] > 0L, "v", "^"), abs(from_to[[1L]]))
     horizontal <- rep(ifelse(from_to[[2L]] > 0L, ">", "<"), abs(from_to[[2L]]))
 
-    if (length(horizontal) == 0L) return(list(c(vertical, "A")))
-    if (length(vertical) == 0L) return(list(c(horizontal, "A")))
+    if (length(horizontal) == 0L) {
+        return(list(c(vertical, "A")))
+    }
+    if (length(vertical) == 0L) {
+        return(list(c(horizontal, "A")))
+    }
 
-    if ((type == "num" && pos_from[[2L]] == 1L && pos_to[[1L]] == 4L)
-        || (type == "dir" && pos_from[[2L]] == 1L && pos_to[[1L]] == 1L))
+    if (
+        (type == "num" && pos_from[[2L]] == 1L && pos_to[[1L]] == 4L) ||
+            (type == "dir" && pos_from[[2L]] == 1L && pos_to[[1L]] == 1L)
+    ) {
         return(list(c(horizontal, vertical, "A")))
-    if ((type == "num" && pos_to[[2L]] == 1L && pos_from[[1L]] == 4L)
-        || (type == "dir" && pos_to[[2L]] == 1L && pos_from[[1L]] == 1L))
+    }
+    if (
+        (type == "num" && pos_to[[2L]] == 1L && pos_from[[1L]] == 4L) ||
+            (type == "dir" && pos_to[[2L]] == 1L && pos_from[[1L]] == 1L)
+    ) {
         return(list(c(vertical, horizontal, "A")))
+    }
 
     return(list(c(horizontal, vertical, "A"), c(vertical, horizontal, "A")))
 }
@@ -80,17 +91,21 @@ get_one_length <- function(buttons_seq, step, matrix_lengths) {
 }
 
 fill_dynamic_lengths <- function(step) {
-
     directions <- c("<", ">", "^", "v", "A")
     if (step == 0L) {
-        dynamic_lengths <- array(NA, dim = c(5L, 5L, 25L),
-                                 dimnames = list(directions, directions))
+        dynamic_lengths <- array(
+            NA,
+            dim = c(5L, 5L, 25L),
+            dimnames = list(directions, directions)
+        )
         return(dynamic_lengths)
     }
     dynamic_lengths <- fill_dynamic_lengths(step - 1L)
     if (step == 1L) {
-        dynamic_lengths[, , 1L][] <- Map(
-            f = \(x, y) type(x, y, get_dir_position, "dir") |> lengths() |> min(),
+        dynamic_lengths[,, 1L][] <- Map(
+            f = \(x, y) {
+                type(x, y, get_dir_position, "dir") |> lengths() |> min()
+            },
             x = rep(directions, times = 5L),
             y = rep(directions, each = 5L)
         ) |>
@@ -98,13 +113,13 @@ fill_dynamic_lengths <- function(step) {
         return(dynamic_lengths)
     }
 
-    dynamic_lengths[, , step][] <- Map(
+    dynamic_lengths[,, step][] <- Map(
         f = \(x, y) {
             lapply(
                 X = type(x, y, get_dir_position, "dir"),
                 FUN = get_one_length,
                 step = step,
-                matrix_lengths = dynamic_lengths[, , step - 1L]
+                matrix_lengths = dynamic_lengths[,, step - 1L]
             ) |>
                 unlist() |>
                 min()
@@ -120,7 +135,9 @@ fill_dynamic_lengths <- function(step) {
 dynamic_lengths <- fill_dynamic_lengths(25L)
 
 add_elt <- function(liste, elt) {
-    if (length(liste) == 0L) return(list(elt))
+    if (length(liste) == 0L) {
+        return(list(elt))
+    }
     return(lapply(liste, c, elt))
 }
 
@@ -128,8 +145,14 @@ get_shortest_numeric <- function(code) {
     code <- c("A", strsplit(code, split = "", fixed = TRUE) |> unlist())
     solutions <- list()
     for (k in seq_len(length(code) - 1L)) {
-        directions <- type(code[k], code[k + 1L], get_num_position, type = "num")
-        solutions <- lapply(directions, add_elt, liste = solutions) |> do.call(what = c)
+        directions <- type(
+            code[k],
+            code[k + 1L],
+            get_num_position,
+            type = "num"
+        )
+        solutions <- lapply(directions, add_elt, liste = solutions) |>
+            do.call(what = c)
     }
     return(solutions)
 }
@@ -140,7 +163,8 @@ get_numeric_part <- function(code) {
         pattern = "A",
         replacement = "",
         fixed = TRUE
-    ) |> as.integer()
+    ) |>
+        as.integer()
     return(numeric_part)
 }
 
@@ -150,7 +174,7 @@ get_shortest_length <- function(code, step) {
         X = buttons_seq,
         FUN = get_one_length,
         step = step,
-        matrix_length = dynamic_lengths[, , step - 1L]
+        matrix_length = dynamic_lengths[,, step - 1L]
     ) |>
         unlist() |>
         min()

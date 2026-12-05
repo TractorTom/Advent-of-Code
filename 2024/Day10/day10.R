@@ -7,7 +7,6 @@
 ##  DAY 10  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 map <- readLines(file.path("2024", "Day10", "lava.txt"))
@@ -37,14 +36,15 @@ matrix_passage <- matrix(c(0L, 1L, 1L, 0L, 0L, -1L, -1L, 0L), nrow = 2L)
 
 get_scope <- function(pos, lava_matrix) {
     val <- lava_matrix[pos[[1L]], pos[[2L]]]
-    if (val == 9L) return(pos)
+    if (val == 9L) {
+        return(pos)
+    }
     neighbors <- matrix_passage + pos
     all_path <- NULL
     for (k in seq_len(ncol(neighbors))) {
         val_neighboor <- lava_matrix[neighbors[1L, k], neighbors[2L, k]]
         if (val_neighboor == val + 1L) {
-            all_path <- rbind(all_path,
-                              get_scope(neighbors[, k], lava_matrix))
+            all_path <- rbind(all_path, get_scope(neighbors[, k], lava_matrix))
         }
     }
     return(all_path)
@@ -59,7 +59,9 @@ compute_trailhead <- function(lava_matrix, part = 1L) {
         lava_matrix = lava_matrix,
         simplify = FALSE
     )
-    if (part == 1L) scopes <- scopes |> lapply(unique)
+    if (part == 1L) {
+        scopes <- scopes |> lapply(unique)
+    }
     nb_trailhead <- scopes |> lapply(nrow) |> unlist() |> sum()
     return(nb_trailhead)
 }

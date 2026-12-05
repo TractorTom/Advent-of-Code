@@ -5,7 +5,6 @@
 ##  DAY 21  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 monkey <- readLines("./2022/Day21/monkey.txt")
@@ -49,7 +48,9 @@ op_fraction <- function(op, fr1, fr2) {
         num <- num_1 * num_2
         denom <- denom_1 * denom_2
     } else if (op == "/") {
-        if (denom_1 * num_2 == 0) stop("On ne peut diviser par zero.")
+        if (denom_1 * num_2 == 0) {
+            stop("On ne peut diviser par zero.")
+        }
 
         num <- num_1 * denom_2
         denom <- num_2 * denom_1
@@ -86,7 +87,9 @@ op_complex <- function(op, val1, val2) {
             )
         ))
     } else if (op == "/") {
-        if (val2[3] != 0) stop("On ne peut diviser par un nombre complexe.")
+        if (val2[3] != 0) {
+            stop("On ne peut diviser par un nombre complexe.")
+        }
         return(c(
             op_fraction("/", val1[1:2], val2[1:2]),
             op_fraction("/", val1[3:4], val2[1:2])
@@ -104,8 +107,10 @@ traitement_p2 <- function(riddle) {
         dplyr::mutate(
             formule = dplyr::case_when(
                 nom == "root" ~ gsub(
-                    x = formule, pattern = "+",
-                    replacement = "-", fixed = TRUE
+                    x = formule,
+                    pattern = "+",
+                    replacement = "-",
+                    fixed = TRUE
                 ),
                 TRUE ~ formule
             ),
@@ -117,12 +122,15 @@ traitement_p2 <- function(riddle) {
             to_do = TRUE,
             is.nb_left = is.nb,
             is.nb_right = is.nb,
-            left = formule |> strsplit(" ") |> vapply(FUN.VALUE = character(1), 
-                                                      FUN = base::`[`, 1),
-            right = formule |> strsplit(" ") |> vapply(FUN.VALUE = character(1), 
-                                                       FUN = base::`[`, 3),
-            op = formule |> strsplit(" ") |> vapply(FUN.VALUE = character(1), 
-                                                    FUN = base::`[`, 2),
+            left = formule |>
+                strsplit(" ") |>
+                vapply(FUN.VALUE = character(1), FUN = base::`[`, 1),
+            right = formule |>
+                strsplit(" ") |>
+                vapply(FUN.VALUE = character(1), FUN = base::`[`, 3),
+            op = formule |>
+                strsplit(" ") |>
+                vapply(FUN.VALUE = character(1), FUN = base::`[`, 2),
             value = dplyr::case_when(
                 nom == "humn" ~ list(c(0, 1, 1, 1)),
                 TRUE ~ list(c(rep(NA_real_, 4)))
@@ -162,9 +170,14 @@ solve_day21_part1 <- function(riddle) {
         }
 
         for (k in seq_len(nb)) {
-            if (riddle$not_done[k]
-                && class(try(expr = eval(parse(text = riddle$formule[k])),
-                             silent = TRUE)) != "try-error") {
+            if (
+                riddle$not_done[k] &&
+                    class(try(
+                        expr = eval(parse(text = riddle$formule[k])),
+                        silent = TRUE
+                    )) !=
+                        "try-error"
+            ) {
                 riddle$res[k] <- eval(parse(text = riddle$formule[k]))
                 riddle$is.nb[k] <- TRUE
             }

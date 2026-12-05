@@ -7,26 +7,37 @@
 ##  DAY 15  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 lanternfish <- readLines(file.path("2024", "Day15", "woes.txt"))
 lanternfish_example <- readLines(file.path("2024", "Day15", "woes_example.txt"))
-lanternfish_example2 <- readLines(file.path("2024", "Day15", "woes_example2.txt"))
-lanternfish_example3 <- readLines(file.path("2024", "Day15", "woes_example3.txt"))
+lanternfish_example2 <- readLines(file.path(
+    "2024",
+    "Day15",
+    "woes_example2.txt"
+))
+lanternfish_example3 <- readLines(file.path(
+    "2024",
+    "Day15",
+    "woes_example3.txt"
+))
 
 
 # Déclaration fonction ---------------------------------------------------------
 
 read_lanternfish <- function(input_lanternfish) {
     k <- which(input_lanternfish == "")
-    map <- strsplit(x = input_lanternfish[seq_len(k - 1L)],
-                    split = "",
-                    fixed = TRUE) |>
+    map <- strsplit(
+        x = input_lanternfish[seq_len(k - 1L)],
+        split = "",
+        fixed = TRUE
+    ) |>
         do.call(what = rbind)
-    instr <- strsplit(x = input_lanternfish[(k + 1L):length(input_lanternfish)],
-                      split = "",
-                      fixed = TRUE) |>
+    instr <- strsplit(
+        x = input_lanternfish[(k + 1L):length(input_lanternfish)],
+        split = "",
+        fixed = TRUE
+    ) |>
         unlist()
     return(list(map = map, instructions = instr))
 }
@@ -54,21 +65,30 @@ extend_map <- function(map) {
 }
 
 walk <- function(pos, dir, n, p) {
-    if (dir == "<" && pos > n) return(pos - n)
-    if (dir == ">" && pos < n * p - n + 1L) return(pos + n)
-    if (dir == "^" && ((pos - 1L) %% n > 0L)) return(pos - 1L)
-    if (dir == "v" && (pos %% n > 0L)) return(pos + 1L)
+    if (dir == "<" && pos > n) {
+        return(pos - n)
+    }
+    if (dir == ">" && pos < n * p - n + 1L) {
+        return(pos + n)
+    }
+    if (dir == "^" && ((pos - 1L) %% n > 0L)) {
+        return(pos - 1L)
+    }
+    if (dir == "v" && (pos %% n > 0L)) {
+        return(pos + 1L)
+    }
     return(NULL)
 }
 
 get_neighboors_inline <- function(pos, dir, n, p) {
-    if (is.null(pos)) return(NULL)
+    if (is.null(pos)) {
+        return(NULL)
+    }
     next_position <- walk(pos, dir, n, p)
     return(c(next_position, get_neighboors_inline(next_position, dir, n, p)))
 }
 
 get_block <- function(pos, dir, map) {
-
     next_position <- walk(pos, dir, nrow(map), ncol(map))
     val <- map[next_position]
 
@@ -86,7 +106,9 @@ get_block <- function(pos, dir, map) {
         right_block <- get_block(next_position, dir, map)
     }
 
-    if (is.null(right_block) || is.null(left_block)) return(NULL)
+    if (is.null(right_block) || is.null(left_block)) {
+        return(NULL)
+    }
     return(c(left_block, right_block, pos))
 }
 
@@ -98,7 +120,10 @@ update_map <- function(pos, dir, map, part = 1L) {
         boxes <- map[position_inline]
         limit <- which.max(boxes %in% c(".", "#"))
         if (boxes[limit] == ".") {
-            map[position_inline[seq_len(limit)]] <- map[c(pos, position_inline[seq_len(limit - 1L)])]
+            map[position_inline[seq_len(limit)]] <- map[c(
+                pos,
+                position_inline[seq_len(limit - 1L)]
+            )]
             map[pos] <- "."
         }
     } else {
@@ -117,7 +142,7 @@ compute_score <- function(map) {
     for (row in seq_len(nrow(map))) {
         for (col in seq_len(ncol(map))) {
             if (map[row, col] %in% c("O", "[")) {
-                score <- score + (row  - 1L) * 100L + (col - 1L)
+                score <- score + (row - 1L) * 100L + (col - 1L)
             }
         }
     }

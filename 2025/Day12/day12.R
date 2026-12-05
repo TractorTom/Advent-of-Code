@@ -7,7 +7,6 @@
 ##  DAY 12  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 presents <- readLines(file.path("2025", "Day12", "presents_situation.txt"))

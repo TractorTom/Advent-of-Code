@@ -5,7 +5,6 @@
 ##  DAY 08  ##
 ##############
 
-
 # Import network ---------------------------------------------------------------
 
 network <- readLines("./2023/Day08/network.txt")
@@ -38,7 +37,6 @@ pgcd <- function(a, b) {
 ppcm <- function(a, b) a * b / pgcd(a, b)
 
 get_cycle <- function(start, data_network) {
-
     instructions <- data_network$instructions
     map <- data_network$map
 
@@ -52,7 +50,6 @@ get_cycle <- function(start, data_network) {
     index <- 1
 
     while (sum((v_end == pos) & (v_index == index)) < 2) {
-
         index <- step %% length(instructions) + 1
         next_instruction <- (instructions[index] == "R") + 1
         pos <- map[pos, next_instruction + 1]
@@ -79,9 +76,11 @@ solve_day08_part2 <- function(data_network) {
     data_network <- data_network |> traitement()
     map <- data_network$map
     starting_point <- map$V1[(map$V1 |> substr(3, 3)) == "A"]
-    return(starting_point |>
-               vapply(FUN = get_cycle, FUN.VALUE = numeric(1), data_network) |>
-               Reduce(f = ppcm))
+    return(
+        starting_point |>
+            vapply(FUN = get_cycle, FUN.VALUE = numeric(1), data_network) |>
+            Reduce(f = ppcm)
+    )
 }
 
 

@@ -5,7 +5,6 @@
 ##  DAY 04  ##
 ##############
 
-
 # Import data -------------------------------------------------------------
 
 scratchcards <- readLines("./2023/Day04/scratchcards.txt")
@@ -15,10 +14,12 @@ scratchcards_example <- readLines("./2023/Day04/scratchcards_example.txt")
 # Déclaration fonction ----------------------------------------------------
 
 init <- function(data_scratchcards) {
-    return(data_scratchcards |>
-               strsplit(split = ": ") |>
-               vapply(FUN = `[`, FUN.VALUE = character(1), 2) |>
-               strsplit(" | ", fixed = TRUE))
+    return(
+        data_scratchcards |>
+            strsplit(split = ": ") |>
+            vapply(FUN = `[`, FUN.VALUE = character(1), 2) |>
+            strsplit(" | ", fixed = TRUE)
+    )
 }
 
 solve_day04_part1 <- function(data_scratchcards) {
@@ -26,14 +27,13 @@ solve_day04_part1 <- function(data_scratchcards) {
 
     somme <- 0
     for (k in seq_along(data_scratchcards)) {
-
         v1 <- data_scratchcards[[k]][1] |> strsplit(" ") |> unlist()
         v2 <- data_scratchcards[[k]][2] |> strsplit(" ") |> unlist()
 
         v1 <- v1[v1 != ""]
         v2 <- v2[v2 != ""]
 
-        val <- 2 ** (sum(v2 %in% v1) - 1)
+        val <- 2**(sum(v2 %in% v1) - 1)
 
         if (val >= 1) {
             somme <- somme + val
@@ -44,12 +44,10 @@ solve_day04_part1 <- function(data_scratchcards) {
 }
 
 solve_day04_part2 <- function(data_scratchcards) {
-
     data_scratchcards <- init(data_scratchcards)
 
     weight <- rep(1, 2 * length(data_scratchcards))
     for (k in seq_along(data_scratchcards)) {
-
         v1 <- data_scratchcards[[k]][1] |> strsplit(" ") |> unlist()
         v2 <- data_scratchcards[[k]][2] |> strsplit(" ") |> unlist()
 

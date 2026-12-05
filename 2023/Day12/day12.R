@@ -5,7 +5,6 @@
 ##  DAY 12  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 unknown_spring <- readLines(con = "./2023/Day12/condition_records.txt")
@@ -17,21 +16,30 @@ unknown_spring_example <- readLines(
 # Déclaration fonction ---------------------------------------------------------
 # je met +1 pour le 0 (même si on sera obligé de faire index + 1 car pas d'index 0 en R)
 fun_fact <- function(dx, dy, dz) {
-    state_array <- array(data = 0,
-                   dim = c(force(dx) + 1, force(dy) + 1, force(dz) + 1))
+    state_array <- array(
+        data = 0,
+        dim = c(force(dx) + 1, force(dy) + 1, force(dz) + 1)
+    )
 
     function(x, y, z, value = NULL) {
-        if (!missing(x)) x <- x + 1
-        if (!missing(y)) y <- y + 1
-        if (!missing(z)) z <- z + 1
+        if (!missing(x)) {
+            x <- x + 1
+        }
+        if (!missing(y)) {
+            y <- y + 1
+        }
+        if (!missing(z)) {
+            z <- z + 1
+        }
 
-        if (is.null(value)) return(state_array[x, y, z])
+        if (is.null(value)) {
+            return(state_array[x, y, z])
+        }
         state_array[x, y, z] <<- value + state_array[x, y, z]
     }
 }
 
 count_arrangements <- function(spring, contiguous_group) {
-
     spring <- paste0(".", spring, ".")
 
     #3 dimensions :
@@ -61,7 +69,6 @@ count_arrangements <- function(spring, contiguous_group) {
     # A chaque fois, le sinon = 0
     # chaque fois qu'on fait appel à contiguous_group[group + 1] c'est pour group + 1 <= length(contiguous_group)
 
-
     state(0, 0, 0, value = 1)
 
     for (pos in 1:(nchar(spring))) {
@@ -74,13 +81,21 @@ count_arrangements <- function(spring, contiguous_group) {
             nb_group <- contiguous_group[groups]
 
             if (val %in% c("#", "?")) {
-                state(pos, groups - 1, seq_len(nb_group),
-                      value = state(pos - 1, groups - 1, seq_len(nb_group) - 1))
+                state(
+                    pos,
+                    groups - 1,
+                    seq_len(nb_group),
+                    value = state(pos - 1, groups - 1, seq_len(nb_group) - 1)
+                )
             }
 
             if (val %in% c(".", "?")) {
-                state(pos, groups, 0,
-                      value = state(pos - 1, groups - 1, nb_group))
+                state(
+                    pos,
+                    groups,
+                    0,
+                    value = state(pos - 1, groups - 1, nb_group)
+                )
             }
         }
     }
@@ -89,7 +104,6 @@ count_arrangements <- function(spring, contiguous_group) {
 }
 
 solve_day12_part1 <- function(data_spring) {
-
     data_spring <- data_spring |>
         strsplit(split = " ") |>
         do.call(what = rbind)

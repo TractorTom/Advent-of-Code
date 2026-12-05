@@ -7,12 +7,14 @@
 ##  DAY 09  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 theater_floor <- readLines(file.path("2025", "Day09", "floors.txt"))
-theater_floor_example <- readLines(file.path("2025", "Day09",
-                                             "floors_example.txt"))
+theater_floor_example <- readLines(file.path(
+    "2025",
+    "Day09",
+    "floors_example.txt"
+))
 
 
 # Déclaration fonction ---------------------------------------------------------
@@ -138,7 +140,8 @@ solve_day09_part2 <- function(raw_floor) {
                 point = c(
                     x = mean(c(p1["x"], p2["x"])),
                     y = mean(c(p1["y"], p2["y"]))
-                ) + 0.1,
+                ) +
+                    0.1,
                 verticals = verticals
             )
             if (cond2) {

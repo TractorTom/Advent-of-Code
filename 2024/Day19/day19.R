@@ -7,7 +7,6 @@
 ##  DAY 19  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 onsen <- readLines(file.path("2024", "Day19", "onsen.txt"))
@@ -26,8 +25,7 @@ count_different_ways <- function(design, patterns, cache) {
     if (nchar(design) == 0L) {
         return(1.0)
     }
-    if (!is.null(cache[[design]])
-        && !is.na(cache[[design]])) {
+    if (!is.null(cache[[design]]) && !is.na(cache[[design]])) {
         return(cache[[design]])
     }
 
@@ -58,7 +56,8 @@ solve_day19_part1 <- function(input_onsen) {
         x = designs,
         perl = FALSE,
         fixed = FALSE
-    ) |> sum()
+    ) |>
+        sum()
 
     return(possible_designs)
 }
@@ -68,11 +67,12 @@ solve_day19_part2 <- function(input_onsen) {
     cache <- hashtab()
     nb_solutions <- 0.0
     for (design in data_towel[["designs"]]) {
-        nb_solutions <- nb_solutions + count_different_ways(
-            design = design,
-            patterns = data_towel[["patterns"]],
-            cache = cache
-        )
+        nb_solutions <- nb_solutions +
+            count_different_ways(
+                design = design,
+                patterns = data_towel[["patterns"]],
+                cache = cache
+            )
     }
     return(nb_solutions)
 }

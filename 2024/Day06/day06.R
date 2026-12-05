@@ -7,7 +7,6 @@
 ##  DAY 06  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 map <- readLines(file.path("2024", "Day06", "map.txt"))
@@ -37,17 +36,24 @@ initial_position <- function(data_map) {
     map <- data_map |>
         strsplit(split = "", fixed = TRUE) |>
         do.call(what = rbind)
-    position <- 1L + c((which(map == "^") - 1L) %% nrow(map),
-                       (which(map == "^") - 1L) %/% nrow(map))
+    position <- 1L +
+        c(
+            (which(map == "^") - 1L) %% nrow(map),
+            (which(map == "^") - 1L) %/% nrow(map)
+        )
     return(position + 1L)
 }
 
 move_position <- function(position, direction, steps = 1L) {
-    next_positions <- position + steps * switch(direction,
-                                                up = c(-1L, 0L),
-                                                down = c(1L, 0L),
-                                                left = c(0L, -1L),
-                                                right = c(0L, 1L))
+    next_positions <- position +
+        steps *
+            switch(
+                direction,
+                up = c(-1L, 0L),
+                down = c(1L, 0L),
+                left = c(0L, -1L),
+                right = c(0L, 1L)
+            )
     return(next_positions)
 }
 
@@ -55,7 +61,6 @@ next_dir <- c("right", "left", "up", "down")
 names(next_dir) <- c("up", "down", "left", "right")
 
 browse_map <- function(map, start) {
-
     dir_map <- array(data = rep(map, 4L), dim = c(nrow(map), ncol(map), 4L))
     dimnames(dir_map) <- list(NULL, NULL, c("up", "down", "left", "right"))
 
@@ -74,16 +79,20 @@ browse_map <- function(map, start) {
             val <- dir_map[next_pos[[1L]], next_pos[[2L]], dir]
         } else {
             # Il n'y a rien devant moi, je peux foncer !
-            pos_1 <- switch(dir,
-                            up = pos[[1L]]:1L,
-                            down = pos[[1L]]:nb_elt,
-                            left = pos[[1L]],
-                            right = pos[[1L]])
-            pos_2 <- switch(dir,
-                            up = pos[[2L]],
-                            down = pos[[2L]],
-                            left = pos[[2L]]:1L,
-                            right = pos[[2L]]:nb_elt)
+            pos_1 <- switch(
+                dir,
+                up = pos[[1L]]:1L,
+                down = pos[[1L]]:nb_elt,
+                left = pos[[1L]],
+                right = pos[[1L]]
+            )
+            pos_2 <- switch(
+                dir,
+                up = pos[[2L]],
+                down = pos[[2L]],
+                left = pos[[2L]]:1L,
+                right = pos[[2L]]:nb_elt
+            )
 
             next_values <- dir_map[pos_1, pos_2, dir]
             steps <- which(next_values != 0L)[[1L]] - 1L
@@ -105,10 +114,12 @@ solve_day06_part1 <- function(data_map) {
     map <- initialize_map(data_map)
     output_map <- browse_map(map, starting_position)
 
-    superposition <- pmax(output_map[[1L]][, , 1L],
-                          output_map[[1L]][, , 2L],
-                          output_map[[1L]][, , 3L],
-                          output_map[[1L]][, , 4L])
+    superposition <- pmax(
+        output_map[[1L]][,, 1L],
+        output_map[[1L]][,, 2L],
+        output_map[[1L]][,, 3L],
+        output_map[[1L]][,, 4L]
+    )
     count_move <- sum(superposition > 0L)
 
     return(count_move)
@@ -119,13 +130,17 @@ solve_day06_part2 <- function(data_map, limit = 1L) {
     map <- initialize_map(data_map)
 
     output_map <- browse_map(map, starting_position)
-    superposition <- pmax(output_map[[1L]][, , 1L],
-                          output_map[[1L]][, , 2L],
-                          output_map[[1L]][, , 3L],
-                          output_map[[1L]][, , 4L])
+    superposition <- pmax(
+        output_map[[1L]][,, 1L],
+        output_map[[1L]][,, 2L],
+        output_map[[1L]][,, 3L],
+        output_map[[1L]][,, 4L]
+    )
     positions <- which(superposition > 0L)
-    positions <- cbind(1L + ((positions - 1L) %% nrow(map)),
-                       1L + ((positions - 1L) %/% nrow(map)))
+    positions <- cbind(
+        1L + ((positions - 1L) %% nrow(map)),
+        1L + ((positions - 1L) %/% nrow(map))
+    )
 
     nb_loop <- 0L
     for (id_pos in seq_len(nrow(positions))) {

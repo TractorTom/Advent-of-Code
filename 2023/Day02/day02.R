@@ -5,7 +5,6 @@
 ##  DAY 02  ##
 ##############
 
-
 # Import data -------------------------------------------------------------
 
 games <- readLines("./2023/Day02/record.txt")
@@ -36,28 +35,36 @@ aggregate_bags <- function(bags) {
 }
 
 init <- function(data_games) {
-    return(data_games |>
-               strsplit(": ") |>
-               vapply(FUN.VALUE = character(1), FUN = `[`, 2) |>
-               strsplit("\\; |\\, ") |>
-               lapply(FUN = aggregate_bags))
+    return(
+        data_games |>
+            strsplit(": ") |>
+            vapply(FUN.VALUE = character(1), FUN = `[`, 2) |>
+            strsplit("\\; |\\, ") |>
+            lapply(FUN = aggregate_bags)
+    )
 }
 
 solve_day02_part1 <- function(data_games) {
     summarized_bags <- init(data_games)
     return(
-        sum(seq_along(data_games)
-            * vapply(X = summarized_bags,
-                     FUN = get_sum_id,
-                     FUN.VALUE = logical(1)))
+        sum(
+            seq_along(data_games) *
+                vapply(
+                    X = summarized_bags,
+                    FUN = get_sum_id,
+                    FUN.VALUE = logical(1)
+                )
+        )
     )
 }
 
 solve_day02_part2 <- function(data_games) {
     summarized_bags <- init(data_games)
-    return(sum(vapply(X = summarized_bags,
-                      FUN = get_power,
-                      FUN.VALUE = numeric(1))))
+    return(sum(vapply(
+        X = summarized_bags,
+        FUN = get_power,
+        FUN.VALUE = numeric(1)
+    )))
 }
 
 

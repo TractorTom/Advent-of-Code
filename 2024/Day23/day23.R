@@ -7,12 +7,13 @@
 ##  DAY 23  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 lan <- read.table(file.path("2024", "Day23", "lan.txt"), sep = "-")
-lan_example <- read.table(file.path("2024", "Day23", "lan_example.txt"),
-                          sep = "-")
+lan_example <- read.table(
+    file.path("2024", "Day23", "lan_example.txt"),
+    sep = "-"
+)
 
 
 # Déclaration fonction ---------------------------------------------------------
@@ -35,7 +36,6 @@ create_link_matrix <- function(data_lan) {
 }
 
 solve_day23_part1 <- function(data_lan) {
-
     link_matrix <- create_link_matrix(data_lan)
     trio <- list()
 
@@ -43,8 +43,10 @@ solve_day23_part1 <- function(data_lan) {
         computer <- rownames(link_matrix)[[1L]]
         connected <- which(link_matrix[1L, ] == 1L) |> names()
         for (other_cmp in connected) {
-            connected_2 <- which(link_matrix[1L, ] == link_matrix[other_cmp, ]
-                                 & link_matrix[1L, ] == 1L) |>
+            connected_2 <- which(
+                link_matrix[1L, ] == link_matrix[other_cmp, ] &
+                    link_matrix[1L, ] == 1L
+            ) |>
                 names()
             trio <- c(trio, lapply(connected_2, c, computer, other_cmp))
         }
@@ -53,9 +55,11 @@ solve_day23_part1 <- function(data_lan) {
 
     trio <- trio |> lapply(sort) |> do.call(what = rbind) |> as.data.frame()
     trio <- trio[!duplicated(trio), ]
-    nb_trio <- sum(startsWith(trio$V1, "t")
-                   | startsWith(trio$V2, "t")
-                   | startsWith(trio$V3, "t"))
+    nb_trio <- sum(
+        startsWith(trio$V1, "t") |
+            startsWith(trio$V2, "t") |
+            startsWith(trio$V3, "t")
+    )
     return(nb_trio)
 }
 

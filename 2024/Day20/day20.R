@@ -7,27 +7,41 @@
 ##  DAY 20  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 racetrack <- readLines(file.path("2024", "Day20", "racetrack.txt"))
-racetrack_example <- readLines(file.path("2024", "Day20", "racetrack_example.txt"))
+racetrack_example <- readLines(file.path(
+    "2024",
+    "Day20",
+    "racetrack_example.txt"
+))
 
 
 # Déclaration fonction ---------------------------------------------------------
 
 walk <- function(pos, dir, n, p) {
-    if (dir == "<" && pos > n) return(pos - n)
-    if (dir == ">" && pos < n * p - n + 1L) return(pos + n)
-    if (dir == "^" && ((pos - 1L) %% n > 0L)) return(pos - 1L)
-    if (dir == "v" && (pos %% n > 0L)) return(pos + 1L)
+    if (dir == "<" && pos > n) {
+        return(pos - n)
+    }
+    if (dir == ">" && pos < n * p - n + 1L) {
+        return(pos + n)
+    }
+    if (dir == "^" && ((pos - 1L) %% n > 0L)) {
+        return(pos - 1L)
+    }
+    if (dir == "v" && (pos %% n > 0L)) {
+        return(pos + 1L)
+    }
     return(NULL)
 }
 
 get_neighboors <- function(pos, n) {
     neighboors <- lapply(
         X = c("<", ">", "^", "v"),
-        FUN = walk, pos = pos, n = n, p = n
+        FUN = walk,
+        pos = pos,
+        n = n,
+        p = n
     ) |>
         unlist()
     return(neighboors)
@@ -47,7 +61,6 @@ get_2_neighboors <- function(pos, n) {
 }
 
 create_map_distance <- function(input_racetrack) {
-
     map <- input_racetrack |>
         strsplit(split = "", fixed = TRUE) |>
         do.call(what = rbind) |>
@@ -64,7 +77,8 @@ create_map_distance <- function(input_racetrack) {
         neighboors <- NULL
         for (pos in positions) {
             neighboors_n <- get_neighboors(pos, n)
-            not_visited <- map[neighboors_n] != "#" & is.infinite(map_distance[neighboors_n])
+            not_visited <- map[neighboors_n] != "#" &
+                is.infinite(map_distance[neighboors_n])
             neighboors <- c(neighboors, neighboors_n[not_visited])
         }
         step <- step + 1L
@@ -140,7 +154,7 @@ solve_day20_part2 <- function(input_racetrack) {
     names(cheat) <- seq_along(positions)
     for (pos in positions) {
         new_cheat <- table(find_cheat(pos, map_distance))
-        cheat[names(new_cheat)] <- cheat[names(new_cheat)]  + new_cheat
+        cheat[names(new_cheat)] <- cheat[names(new_cheat)] + new_cheat
     }
 
     return(sum(cheat[-(1L:99L)]))

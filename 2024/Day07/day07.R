@@ -7,12 +7,14 @@
 ##  DAY 07  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 equations <- readLines(file.path("2024", "Day07", "equations.txt"))
-equations_example <- readLines(file.path("2024", "Day07",
-                                         "equations_example.txt"))
+equations_example <- readLines(file.path(
+    "2024",
+    "Day07",
+    "equations_example.txt"
+))
 
 
 # Déclaration fonction ---------------------------------------------------------
@@ -26,7 +28,7 @@ extract_terms <- function(equation) {
 }
 
 concatenate <- function(a, b) {
-    return(a * 10L ** (floor(log10(b)) + 1L) + b)
+    return(a * 10L**(floor(log10(b)) + 1L) + b)
 }
 
 all_possible <- function(funs, res, values) {
@@ -73,16 +75,13 @@ solve_day07_part2 <- function(data_equations) {
 # Execution --------------------------------------------------------------------
 
 withr::with_options(new = list(digits = 22L), code = {
-
     ## Part 1 ------------------------------------------------------------------
 
     solve_day07_part1(equations_example) |> print()
     solve_day07_part1(equations) |> print()
 
-
     ## Part 2 ------------------------------------------------------------------
 
     solve_day07_part2(equations_example) |> print()
     solve_day07_part2(equations) |> print()
-
 })

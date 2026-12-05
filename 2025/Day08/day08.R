@@ -10,8 +10,11 @@
 # Import data ------------------------------------------------------------------
 
 positions <- readLines(file.path("2025", "Day08", "boxes_positions.txt"))
-positions_example <- readLines(file.path("2025", "Day08",
-                                         "boxes_positions_example.txt"))
+positions_example <- readLines(file.path(
+    "2025",
+    "Day08",
+    "boxes_positions_example.txt"
+))
 
 
 # Déclaration fonction ---------------------------------------------------------
@@ -28,7 +31,7 @@ read_junction <- function(raw_positions) {
     y <- matrix(boxes[, 2L], ncol = nb_points, nrow = nb_points)
     z <- matrix(boxes[, 3L], ncol = nb_points, nrow = nb_points)
 
-    distances <- sqrt((x - t(x)) ** 2L + (y - t(y)) ** 2L + (z - t(z)) ** 2L)
+    distances <- sqrt((x - t(x))**2L + (y - t(y))**2L + (z - t(z))**2L)
 
     id1 <- rep(seq_len(nb_points), times = nb_points)
     id2 <- rep(seq_len(nb_points), each = nb_points)

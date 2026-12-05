@@ -5,7 +5,6 @@
 ##  DAY 04  ##
 ##############
 
-
 # Import data -------------------------------------------------------------
 
 assignments <- read.table("./2022/Day04/assignments.txt", sep = ",")
@@ -32,14 +31,12 @@ prepare_data <- function(section_assignments) {
             convert = TRUE
         ) |>
         dplyr::mutate(
-            fully_contains =
-                ((borne_inf_1 <= borne_inf_2)
-                 & (borne_sup_1 >= borne_sup_2)) |
-                ((borne_inf_2 <= borne_inf_1)
-                 & (borne_sup_2 >= borne_sup_1)),
-            overlaps = fully_contains
-            | (borne_inf_1 >= borne_inf_2 & borne_inf_1 <= borne_sup_2)
-            | (borne_inf_2 >= borne_inf_1 & borne_inf_2 <= borne_sup_1)
+            fully_contains = ((borne_inf_1 <= borne_inf_2) &
+                (borne_sup_1 >= borne_sup_2)) |
+                ((borne_inf_2 <= borne_inf_1) & (borne_sup_2 >= borne_sup_1)),
+            overlaps = fully_contains |
+                (borne_inf_1 >= borne_inf_2 & borne_inf_1 <= borne_sup_2) |
+                (borne_inf_2 >= borne_inf_1 & borne_inf_2 <= borne_sup_1)
         )
 }
 

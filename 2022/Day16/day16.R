@@ -5,7 +5,6 @@
 ##  DAY 16  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 valves <- readLines("./2022/Day16/valves.txt")
@@ -15,17 +14,19 @@ valves_example <- readLines("./2022/Day16/valves_example.txt")
 # Déclaration fonction ---------------------------------------------------------
 
 traitement <- function(data_valves) {
-    return(data_valves |>
-        strsplit("; ") |>
-        do.call(what = rbind) |>
-        as.data.frame() |>
-        dplyr::mutate(
-            num = seq_len(dplyr::n()),
-            origin = substr(V1, 7, 8),
-            flow = substr(V1, 24, nchar(V1)) |> as.numeric(),
-            out = substr(V2, 23, nchar(V2)) |>
-                gsub(pattern = " ", replacement = "")
-        ))
+    return(
+        data_valves |>
+            strsplit("; ") |>
+            do.call(what = rbind) |>
+            as.data.frame() |>
+            dplyr::mutate(
+                num = seq_len(dplyr::n()),
+                origin = substr(V1, 7, 8),
+                flow = substr(V1, 24, nchar(V1)) |> as.numeric(),
+                out = substr(V2, 23, nchar(V2)) |>
+                    gsub(pattern = " ", replacement = "")
+            )
+    )
 }
 
 get_neighborhood <- function(data_valves) {
@@ -91,9 +92,13 @@ one_person <- function(flows, distance, pos, score, closed, time) {
         if (score_k > 0) {
             score_tot <- max(
                 score_tot,
-                one_person(flows, distance,
-                    pos = k, score = score + score_k,
-                    closed = closed[closed != k], time = time - distance_k - 1
+                one_person(
+                    flows,
+                    distance,
+                    pos = k,
+                    score = score + score_k,
+                    closed = closed[closed != k],
+                    time = time - distance_k - 1
                 )
             )
         }
@@ -139,9 +144,13 @@ solve_day16_part1 <- function(data_valves) {
     starting <- which(data_valves$origin == "AA")
     closed <- seq_len(nrow(data_valves))[data_valves$flow != 0]
 
-    return(one_person(data_valves$flow, distance,
-        pos = starting, score = 0,
-        closed = closed, time = 30
+    return(one_person(
+        data_valves$flow,
+        distance,
+        pos = starting,
+        score = 0,
+        closed = closed,
+        time = 30
     ))
 }
 
@@ -152,9 +161,12 @@ solve_day16_part2 <- function(data_valves) {
     starting <- which(data_valves$origin == "AA")
     closed <- seq_len(nrow(data_valves))[data_valves$flow != 0]
 
-    return(human_and_elephant(data_valves$flow, distance,
+    return(human_and_elephant(
+        data_valves$flow,
+        distance,
         start = starting,
-        closed = closed, time = 26
+        closed = closed,
+        time = 26
     ))
 }
 

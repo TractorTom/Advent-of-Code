@@ -19,7 +19,8 @@ heightmap_example <- matrix(
     )),
     nrow = length(heightmap_example)
 )
-heightmap <- matrix(as.numeric(do.call(rbind, strsplit(heightmap, ""))),
+heightmap <- matrix(
+    as.numeric(do.call(rbind, strsplit(heightmap, ""))),
     nrow = length(heightmap)
 )
 
@@ -70,10 +71,13 @@ find_low_points <- function(dataHeightmap) {
 
 solve_day09_part1 <- function(dataHeightmap) {
     low_points <- find_low_points(dataHeightmap)
-    somme <- do.call(sum, lapply(
-        X = low_points,
-        FUN = function(index) dataHeightmap[index[1], index[2]]
-    ))
+    somme <- do.call(
+        sum,
+        lapply(
+            X = low_points,
+            FUN = function(index) dataHeightmap[index[1], index[2]]
+        )
+    )
     return(length(low_points) + somme)
 }
 
@@ -112,8 +116,10 @@ solve_day09_part2 <- function(dataHeightmap) {
     for (low_point in low_points) {
         x <- low_point[1]
         y <- low_point[2]
-        size_all_bassin <- c(size_all_bassin,
-                             compute_bassin(dataHeightmap, x, y))
+        size_all_bassin <- c(
+            size_all_bassin,
+            compute_bassin(dataHeightmap, x, y)
+        )
     }
 
     big_bassins <- sort(size_all_bassin, decreasing = TRUE)

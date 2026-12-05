@@ -5,7 +5,6 @@
 ##  DAY XX  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 # datam <- read.table("./2022/DayXX/data.txt")
@@ -129,7 +128,13 @@ one_move <- function(all_cubes, position, shift) {
             # On sort du cube
             if (position[[2]] == 50) {
                 new_position <- change_cube(position, 50)
-                if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+                if (
+                    all_cubes[[new_position[[3]]]][
+                        new_position[[1]],
+                        new_position[[2]]
+                    ] ==
+                        "#"
+                ) {
                     return(position)
                 } else {
                     return(one_move(all_cubes, new_position, shift - k - 1))
@@ -139,7 +144,13 @@ one_move <- function(all_cubes, position, shift) {
                 new_position[[2]] <- new_position[[2]] + 1
             }
 
-            if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+            if (
+                all_cubes[[new_position[[3]]]][
+                    new_position[[1]],
+                    new_position[[2]]
+                ] ==
+                    "#"
+            ) {
                 return(position)
             }
             position <- new_position
@@ -150,7 +161,13 @@ one_move <- function(all_cubes, position, shift) {
             # On sort du cube
             if (position[[2]] == 1) {
                 new_position <- change_cube(position, 50)
-                if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+                if (
+                    all_cubes[[new_position[[3]]]][
+                        new_position[[1]],
+                        new_position[[2]]
+                    ] ==
+                        "#"
+                ) {
                     return(position)
                 } else {
                     return(one_move(all_cubes, new_position, shift - k - 1))
@@ -160,7 +177,13 @@ one_move <- function(all_cubes, position, shift) {
                 new_position[[2]] <- new_position[[2]] - 1
             }
 
-            if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+            if (
+                all_cubes[[new_position[[3]]]][
+                    new_position[[1]],
+                    new_position[[2]]
+                ] ==
+                    "#"
+            ) {
                 return(position)
             }
             position <- new_position
@@ -171,7 +194,13 @@ one_move <- function(all_cubes, position, shift) {
             # On sort du cube
             if (position[[1]] == 50) {
                 new_position <- change_cube(position, 50)
-                if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+                if (
+                    all_cubes[[new_position[[3]]]][
+                        new_position[[1]],
+                        new_position[[2]]
+                    ] ==
+                        "#"
+                ) {
                     return(position)
                 } else {
                     return(one_move(all_cubes, new_position, shift - k - 1))
@@ -181,7 +210,13 @@ one_move <- function(all_cubes, position, shift) {
                 new_position[[1]] <- new_position[[1]] + 1
             }
 
-            if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+            if (
+                all_cubes[[new_position[[3]]]][
+                    new_position[[1]],
+                    new_position[[2]]
+                ] ==
+                    "#"
+            ) {
                 return(position)
             }
             position <- new_position
@@ -192,7 +227,13 @@ one_move <- function(all_cubes, position, shift) {
             # On sort du cube
             if (position[[1]] == 1) {
                 new_position <- change_cube(position, 50)
-                if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+                if (
+                    all_cubes[[new_position[[3]]]][
+                        new_position[[1]],
+                        new_position[[2]]
+                    ] ==
+                        "#"
+                ) {
                     return(position)
                 } else {
                     return(one_move(all_cubes, new_position, shift - k - 1))
@@ -202,7 +243,13 @@ one_move <- function(all_cubes, position, shift) {
                 new_position[[1]] <- new_position[[1]] - 1
             }
 
-            if (all_cubes[[new_position[[3]]]][new_position[[1]], new_position[[2]]] == "#") {
+            if (
+                all_cubes[[new_position[[3]]]][
+                    new_position[[1]],
+                    new_position[[2]]
+                ] ==
+                    "#"
+            ) {
                 return(position)
             }
             position <- new_position
@@ -265,9 +312,7 @@ list_instr <- list_instr |>
     dplyr::mutate(V2 = as.numeric(V2))
 
 
-
 # Action !
-
 
 min_pos <- min(which(list_cubes[[1]][1, ] == "."))
 pos <- list(1, min_pos, 1, "right")
@@ -281,11 +326,18 @@ for (k in seq_len(nrow(list_instr))) {
     # print(list_instr[k, ])
     # cat("Actual direction : ", pos[[4]], "\n")
     if (k > 1) {
-        pos[[4]] <- new_direction(direction = pos[[4]], instruction = list_instr$V1[k])
+        pos[[4]] <- new_direction(
+            direction = pos[[4]],
+            instruction = list_instr$V1[k]
+        )
         # cat("New direction : ", pos[[4]], "\n")
     }
     # cat("Déplacement : ", list_instr$V2[k], "\n")
-    pos <- one_move(all_cubes = list_cubes, position = pos, shift = list_instr$V2[k])
+    pos <- one_move(
+        all_cubes = list_cubes,
+        position = pos,
+        shift = list_instr$V2[k]
+    )
 
     # cat("Nouvelle position : ", pos[[1]], pos[[2]], ", cube : ", pos[[3]], ", direction", pos[[4]], "\n")
 
@@ -307,23 +359,9 @@ print(1000 * y + 4 * x + which(ordre == pos[[4]]) - 1)
 # 78160 #too high
 # 28160 #too low
 
+solve_dayXX_part1 <- function(data_cpu) {}
 
-
-
-
-
-
-
-
-
-
-solve_dayXX_part1 <- function(data_cpu) {
-
-}
-
-solve_dayXX_part2 <- function(data_cpu) {
-
-}
+solve_dayXX_part2 <- function(data_cpu) {}
 
 # Execution --------------------------------------------------------------------
 

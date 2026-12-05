@@ -5,7 +5,6 @@
 ##  DAY 11  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 monkey <- readLines("./2022/Day11/monkeys.txt")
@@ -46,15 +45,20 @@ compute_rules <- function(data_monkey) {
         index <- (monkey_k - 1) * 7
         item <- c(
             item,
-            list(substr(data_monkey[index + 2], 19, 50) |>
-                     strsplit(", ") |>
-                     unlist() |>
-                     as.numeric())
+            list(
+                substr(data_monkey[index + 2], 19, 50) |>
+                    strsplit(", ") |>
+                    unlist() |>
+                    as.numeric()
+            )
         )
-        operation <- c(operation, list(function_factory(
-            op = substr(data_monkey[index + 3], 24, 24),
-            val = substr(data_monkey[index + 3], 26, 50)
-        )))
+        operation <- c(
+            operation,
+            list(function_factory(
+                op = substr(data_monkey[index + 3], 24, 24),
+                val = substr(data_monkey[index + 3], 26, 50)
+            ))
+        )
         test <- c(
             test,
             substr(data_monkey[index + 4], 22, 50) |>
@@ -71,9 +75,12 @@ compute_rules <- function(data_monkey) {
     }
 
     return(list(
-        op = operation, item = item,
-        test_val = test, true = test_true,
-        false = test_false, nb_monkey = nb_monkey
+        op = operation,
+        item = item,
+        test_val = test,
+        true = test_true,
+        false = test_false,
+        nb_monkey = nb_monkey
     ))
 }
 
@@ -85,8 +92,11 @@ compute_list_item <- function(data_info) {
     for (k in seq_len(data_info$nb_monkey)) {
         items <- cbind(items, items$val %% data_info$test_val[k])
     }
-    colnames(items) <- c("id", "val",
-                         paste0("test", seq_len(data_info$nb_monkey)))
+    colnames(items) <- c(
+        "id",
+        "val",
+        paste0("test", seq_len(data_info$nb_monkey))
+    )
     items <- as.matrix(items |> dplyr::select(-c(id, val)))
     return(items)
 }
@@ -101,7 +111,6 @@ solve_day11_part1 <- function(data_monkey) {
     while (round < 20) {
         for (k in seq_len(info$nb_monkey)) {
             if (!is.null(info$item[[k]])) {
-
                 count_p[k] <- count_p[k] + length(info$item[[k]])
 
                 for (item in info$item[[k]]) {
@@ -153,7 +162,8 @@ solve_day11_part2 <- function(data_monkey) {
                     X = items[info$item[[k]], , drop = FALSE],
                     MARGIN = 1,
                     FUN = \(x) info$op[[k]](x) %% info$test_val
-                ) |> t()
+                ) |>
+                    t()
 
                 for (item in info$item[[k]]) {
                     if (items[item, k] == 0) {

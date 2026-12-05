@@ -7,7 +7,6 @@
 ##  DAY 11  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 stones <- readLines(file.path("2024", "Day11", "stones.txt"))
@@ -22,19 +21,22 @@ n_digits <- function(n) {
 }
 
 separate <- function(n) {
-    middle <- 10L ** (n_digits(n) %/% 2L)
+    middle <- 10L**(n_digits(n) %/% 2L)
     return(c(n %/% middle, n %% middle))
 }
 
 next_stone <- function(stone) {
-    if (stone == 0L) return(1L)
+    if (stone == 0L) {
+        return(1L)
+    }
     l <- n_digits(stone)
-    if (l %% 2L == 0L) return(separate(stone))
+    if (l %% 2L == 0L) {
+        return(separate(stone))
+    }
     return(stone * 2024L)
 }
 
 count_stones <- function(data_stones, steps) {
-
     values <- data_stones
     count <- rep(1.0, length(data_stones))
 
@@ -80,15 +82,12 @@ solve_day11_part2 <- function(data_stones) {
 # Execution --------------------------------------------------------------------
 
 withr::with_options(new = list(digits = 22L), code = {
-
     ## Part 1 ------------------------------------------------------------------
 
     solve_day11_part1(stones_example2) |> print()
     solve_day11_part1(stones) |> print()
 
-
     ## Part 2 ------------------------------------------------------------------
 
     solve_day11_part2(stones) |> print()
-
 })

@@ -60,7 +60,9 @@ solve_day03_part2 <- function(dataDiagnostic) {
     k <- 1
     while (!is.null(dim(dataTemp)) && sum(!duplicated(dataTemp)) != 1) {
         val_non_mod <- 1 - (mean(dataTemp[, k]) >= .5)
-        if (!val_non_mod %in% dataTemp[, k]) val_non_mod <- 1 - val_non_mod
+        if (!val_non_mod %in% dataTemp[, k]) {
+            val_non_mod <- 1 - val_non_mod
+        }
         dataTemp <- dataTemp[dataTemp[, k] == val_non_mod, ]
         k <- k + 1
     }

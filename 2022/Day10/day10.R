@@ -5,7 +5,6 @@
 ##  DAY 10  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 cpu <- readLines("./2022/Day10/cpu.txt")
@@ -25,7 +24,8 @@ compute_value <- function(data_cpu) {
             add_value = dplyr::case_when(
                 add_value == "noop" ~ "0",
                 TRUE ~ add_value
-            ) |> as.numeric(),
+            ) |>
+                as.numeric(),
             value = cumsum(add_value) + 1,
             instant_value = value - add_value,
             add_cycle = 1 + (instr == "addx"),

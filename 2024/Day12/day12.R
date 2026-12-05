@@ -7,20 +7,34 @@
 ##  DAY 12  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 garden_plots <- readLines(file.path("2024", "Day12", "garden.txt"))
-garden_plots_example <- readLines(file.path("2024", "Day12",
-                                            "garden_example.txt"))
-garden_plots_example2 <- readLines(file.path("2024", "Day12",
-                                             "garden_example2.txt"))
-garden_plots_example3 <- readLines(file.path("2024", "Day12",
-                                             "garden_example3.txt"))
-garden_plots_example4 <- readLines(file.path("2024", "Day12",
-                                             "garden_example4.txt"))
-garden_plots_example5 <- readLines(file.path("2024", "Day12",
-                                             "garden_example5.txt"))
+garden_plots_example <- readLines(file.path(
+    "2024",
+    "Day12",
+    "garden_example.txt"
+))
+garden_plots_example2 <- readLines(file.path(
+    "2024",
+    "Day12",
+    "garden_example2.txt"
+))
+garden_plots_example3 <- readLines(file.path(
+    "2024",
+    "Day12",
+    "garden_example3.txt"
+))
+garden_plots_example4 <- readLines(file.path(
+    "2024",
+    "Day12",
+    "garden_example4.txt"
+))
+garden_plots_example5 <- readLines(file.path(
+    "2024",
+    "Day12",
+    "garden_example5.txt"
+))
 
 
 # Déclaration fonction ---------------------------------------------------------
@@ -62,7 +76,8 @@ count_corners <- function(pos, map) {
     zoom_map[zoom_map == plant] <- "1"
     zoom_map <- as.integer(zoom_map)
 
-    nb_corners <- 4L - 2L * sum(zoom_map[2L * 1L:4L]) +
+    nb_corners <- 4L -
+        2L * sum(zoom_map[2L * 1L:4L]) +
         2L * zoom_map[[2L]] * zoom_map[[4L]] +
         2L * zoom_map[[4L]] * zoom_map[[8L]] +
         2L * zoom_map[[2L]] * zoom_map[[6L]] +
@@ -84,15 +99,15 @@ get_garden <- function(pos, map) {
         to_check <- to_check[-1L]
         garden <- c(garden, current)
         neighboors <- get_neighboors(current, nrow(map))
-        new_to_check <- neighboors[!(neighboors %in% c(to_check, garden))
-                                   & map[neighboors] == plant]
+        new_to_check <- neighboors[
+            !(neighboors %in% c(to_check, garden)) & map[neighboors] == plant
+        ]
         to_check <- c(to_check, new_to_check)
     }
     return(garden)
 }
 
 compute_total_price <- function(data_garden, perimeter_function) {
-
     map <- create_map(data_garden)
     to_check <- seq_along(map)
     total_price <- 0L

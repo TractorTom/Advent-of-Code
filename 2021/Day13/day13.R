@@ -39,7 +39,6 @@ traitement <- function(dataPage1) {
         output_mat[output_table[index_b, 2], output_table[index_b, 1]] <- "*"
     }
 
-
     output_list <- list(
         table = output_table,
         matrice = output_mat,
@@ -93,7 +92,8 @@ fold <- function(table, instruction) {
 }
 
 display <- function(table) {
-    cat(paste0(apply(table, MARGIN = 1, paste0, collapse = ""),
+    cat(paste0(
+        apply(table, MARGIN = 1, paste0, collapse = ""),
         collapse = "\n"
     ))
     return()

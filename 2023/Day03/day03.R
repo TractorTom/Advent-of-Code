@@ -5,7 +5,6 @@
 ##  DAY 03  ##
 ##############
 
-
 # Import data -------------------------------------------------------------
 
 schematic <- readLines("./2023/Day03/engine_schematic.txt")
@@ -33,7 +32,6 @@ get_adj <- function(data_schematic, line, col) {
 }
 
 solve_day03_part1 <- function(data_games) {
-
     data_schematic <- init(data_games)
     n <- ncol(data_schematic) - 2
 
@@ -43,19 +41,15 @@ solve_day03_part1 <- function(data_games) {
 
     for (line in seq_len(n) + 1) {
         for (col in seq_len(n) + 1) {
-
             value <- data_schematic[line, col]
 
             if (value %in% 0:9) {
-
                 value <- as.integer(value)
                 number <- number * 10 + value
                 adjacent_number <-
                     adjacent_number ||
                     any(!get_adj(data_schematic, line, col) %in% c(0:9, "."))
-
             } else {
-
                 if (adjacent_number) {
                     somme <- somme + number
                 }
@@ -75,7 +69,6 @@ solve_day03_part1 <- function(data_games) {
 }
 
 count_gears <- function(data_schematic, line, col) {
-
     count <- 0
 
     for (i in -1:1) {
@@ -97,7 +90,6 @@ count_gears <- function(data_schematic, line, col) {
 }
 
 find_number <- function(data_schematic, line, col) {
-
     k <- 0
     while (data_schematic[line, col + k] %in% 0:9) {
         k <- k - 1
@@ -110,12 +102,13 @@ find_number <- function(data_schematic, line, col) {
     }
     max_k <- k - 1
 
-    return(paste0(data_schematic[line, col + min_k:max_k], collapse = "") |>
-               as.integer())
+    return(
+        paste0(data_schematic[line, col + min_k:max_k], collapse = "") |>
+            as.integer()
+    )
 }
 
 sum_gears <- function(data_schematic, line, col) {
-
     somme <- 1
 
     for (i in -1:1) {
@@ -125,8 +118,8 @@ sum_gears <- function(data_schematic, line, col) {
             if (value %in% 0:9) {
                 if (new_number) {
                     new_number <- FALSE
-                    somme <- somme * find_number(data_schematic,
-                                                 line + i, col + j)
+                    somme <- somme *
+                        find_number(data_schematic, line + i, col + j)
                 }
             } else {
                 new_number <- TRUE
@@ -138,7 +131,6 @@ sum_gears <- function(data_schematic, line, col) {
 }
 
 solve_day03_part2 <- function(data_schematic) {
-
     data_schematic <- init(data_schematic)
     n <- ncol(data_schematic) - 2
 
@@ -146,7 +138,6 @@ solve_day03_part2 <- function(data_schematic) {
 
     for (line in seq_len(n) + 1) {
         for (col in seq_len(n) + 1) {
-
             value <- data_schematic[line, col]
             if (value == "*") {
                 count <- count_gears(data_schematic, line, col)

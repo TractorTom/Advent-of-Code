@@ -5,7 +5,6 @@
 ##  DAY 14  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 solid_rock <- readLines("./2022/Day14/solid_rock.txt")
@@ -22,22 +21,26 @@ get_min_max <- function(data_rock) {
             unlist() |>
             strsplit(split = ",")
 
-        coor[1] <- min(coor[1],
-                       vapply(X = new_coor,
-                              FUN.VALUE = character(1),
-                              FUN = "[[", 1) |> as.numeric())
-        coor[2] <- max(coor[2],
-                       vapply(X = new_coor,
-                              FUN.VALUE = character(1),
-                              FUN = "[[", 1) |> as.numeric())
-        coor[3] <- min(coor[3],
-                       vapply(X = new_coor,
-                              FUN.VALUE = character(1),
-                              FUN = "[[", 2) |> as.numeric())
-        coor[4] <- max(coor[4],
-                       vapply(X = new_coor,
-                              FUN.VALUE = character(1),
-                              FUN = "[[", 2) |> as.numeric())
+        coor[1] <- min(
+            coor[1],
+            vapply(X = new_coor, FUN.VALUE = character(1), FUN = "[[", 1) |>
+                as.numeric()
+        )
+        coor[2] <- max(
+            coor[2],
+            vapply(X = new_coor, FUN.VALUE = character(1), FUN = "[[", 1) |>
+                as.numeric()
+        )
+        coor[3] <- min(
+            coor[3],
+            vapply(X = new_coor, FUN.VALUE = character(1), FUN = "[[", 2) |>
+                as.numeric()
+        )
+        coor[4] <- max(
+            coor[4],
+            vapply(X = new_coor, FUN.VALUE = character(1), FUN = "[[", 2) |>
+                as.numeric()
+        )
     }
 
     return(coor)
@@ -100,7 +103,8 @@ solve_day14_part1 <- function(data_rock) {
     dimension[1] <- dimension[1] - 1
     dimension[2] <- dimension[2] + 1
 
-    map <- matrix(".",
+    map <- matrix(
+        ".",
         nrow = 1 + dimension[4] - min(dimension[3], 0),
         ncol = 1 + dimension[2] - dimension[1]
     ) |>
@@ -131,7 +135,8 @@ solve_day14_part2 <- function(data_rock) {
     dimension[1] <- min(dimension[1], 500 - y_range)
     dimension[2] <- max(dimension[2], 500 + y_range)
 
-    map <- matrix(".",
+    map <- matrix(
+        ".",
         nrow = 1 + dimension[4] - min(dimension[3], 0),
         ncol = 1 + dimension[2] - dimension[1]
     ) |>

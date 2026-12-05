@@ -5,7 +5,6 @@
 ##  DAY 19  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 system <- readLines("./2023/Day19/system.txt")
@@ -16,7 +15,7 @@ system_example <- readLines("./2023/Day19/system_example.txt")
 
 init <- function(data_systems) {
     k <- 1
-    while (data_systems[k] !=  "") {
+    while (data_systems[k] != "") {
         k <- k + 1
     }
     workflows <- data_systems[seq_len(k - 1)]
@@ -43,8 +42,10 @@ init <- function(data_systems) {
 apply_one_workflow <- function(part, workflow) {
     for (k in workflow) {
         cond <- strsplit(k, ":") |> unlist()
-        if (length(cond) == 2
-            && eval(parse(text = cond[1]), envir = list2env(part))) {
+        if (
+            length(cond) == 2 &&
+                eval(parse(text = cond[1]), envir = list2env(part))
+        ) {
             return(cond[2])
         } else if (length(cond) == 1) {
             return(cond)
@@ -69,7 +70,7 @@ solve_day19_part1 <- function(data_system) {
 
     somme <- 0
     for (part_k in ratings) {
-        out <-  apply_worflows_chain(part_k, workflows_system)
+        out <- apply_worflows_chain(part_k, workflows_system)
         if (out == "A") somme <- somme + part_k |> as.numeric() |> sum()
     }
     return(somme)
@@ -80,13 +81,16 @@ solve_day19_part2 <- function(data_system) {
     workflows <- data_system[[2]]
 
     aux_rec <- function(part, wf_name) {
-
         if (wf_name == "A") {
-            return(part |>
-                       vapply(FUN = length, FUN.VALUE = integer(1)) |>
-                       prod())
+            return(
+                part |>
+                    vapply(FUN = length, FUN.VALUE = integer(1)) |>
+                    prod()
+            )
         }
-        if (wf_name == "R") return(0)
+        if (wf_name == "R") {
+            return(0)
+        }
 
         somme <- 0
         wf <- workflows[[wf_name]]
@@ -95,7 +99,6 @@ solve_day19_part2 <- function(data_system) {
             cond <- strsplit(k, ":") |> unlist()
 
             if (length(cond) == 2) {
-
                 val_cond <- eval(parse(text = cond[1]), envir = list2env(part))
                 arg <- cond[1] |>
                     strsplit(split = "<") |>
@@ -108,8 +111,6 @@ solve_day19_part2 <- function(data_system) {
                 part2[[arg]] <- part2[[arg]][val_cond]
                 somme <- somme + aux_rec(part2, cond[2])
                 part[[arg]] <- part[[arg]][!val_cond]
-
-
             } else if (length(cond) == 1) {
                 somme <- somme + aux_rec(part, cond)
             }
