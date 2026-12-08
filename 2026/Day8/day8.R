@@ -7,11 +7,14 @@
 ##  DAY 8  ##
 ##############
 
-
 # Import data ------------------------------------------------------------------
 
 seed_parameters <- readLines(file.path("2026", "Day8", "password.txt"))
-seed_parameters_example <- readLines(file.path("2026", "Day8", "password_example.txt"))
+seed_parameters_example <- readLines(file.path(
+    "2026",
+    "Day8",
+    "password_example.txt"
+))
 
 # Déclaration fonction ---------------------------------------------------------
 
@@ -28,25 +31,25 @@ format_input <- function(raw_password) {
 }
 
 compute_length_n <- function(n, l) {
-    return(l + n * (n + 1) / 2)
+    return(l + n * (n + 1L) / 2L)
 }
 
 find_smallest_big_n_anc <- function(l, index) {
-    big_N <- 0
-    while (compute_length_n(big_N, l) < index) {
-        big_N <- big_N + 1
+    big_n <- 0L
+    while (compute_length_n(big_n, l) < index) {
+        big_n <- big_n + 1L
     }
-    return(big_N)
+    return(big_n)
 }
 
 find_smallest_big_n <- function(l, index) {
-    return(ceiling((sqrt(1 + 8 * (index - l)) - 1) / 2))
+    return(ceiling((sqrt(1L + 8L * (index - l)) - 1L) / 2L))
 }
 
-reduce_index <- function(j, l, big_N) {
-    n <- big_N
+reduce_index <- function(j, l, big_n) {
+    n <- big_n
     while (j > l) {
-        if (j >= compute_length_n(n, l) - (n - 1)) {
+        if (j >= compute_length_n(n, l) - (n - 1L)) {
             j <- n + compute_length_n(n, l) - j
         } else {
             n <- find_smallest_big_n(l, j)
@@ -55,12 +58,12 @@ reduce_index <- function(j, l, big_N) {
     return(j)
 }
 
-assemble_password <- function(Seed, start, length) {
+assemble_password <- function(seed, start, length) {
     password <- NULL
-    big_N <- find_smallest_big_n(nchar(Seed), start + length)
-    for (j in start:(start + length - 1)) {
-        new_index <- reduce_index(j, nchar(Seed), big_N)
-        password <- c(password, substr(Seed, new_index, new_index))
+    big_n <- find_smallest_big_n(nchar(seed), start + length)
+    for (j in start:(start + length - 1L)) {
+        new_index <- reduce_index(j, nchar(seed), big_n)
+        password <- c(password, substr(seed, new_index, new_index))
     }
     password <- paste(password, collapse = "")
     return(password)
@@ -74,7 +77,11 @@ solve_day8_part1 <- function(raw_password) {
 
 solve_day8_part2 <- function(raw_password) {
     out <- format_input(raw_password)
-    password <- assemble_password(out$seed, out$start + 100000000000000, out$length)
+    password <- assemble_password(
+        out$seed,
+        out$start + 100000000000000.0,
+        out$length
+    )
     return(password)
 }
 
